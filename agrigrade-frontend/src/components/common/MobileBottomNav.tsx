@@ -11,7 +11,7 @@ export const MobileBottomNav: React.FC = () => {
 
   if (role === 'BUYER') {
     return (
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#C5E6CC] px-2 py-1.5 shadow-lg flex items-center justify-around">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 ag-glass border-t border-emerald-950/10 px-2 py-1.5 shadow-[0_-4px_20px_rgba(20,32,24,0.08)] flex items-center justify-around">
         <NavLink
           to="/buyer/marketplace"
           className={({ isActive }) =>
@@ -76,7 +76,7 @@ export const MobileBottomNav: React.FC = () => {
 
   // Farmer Bottom Nav
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#C5E6CC] px-2 py-1.5 shadow-lg flex items-center justify-around">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 ag-glass border-t border-emerald-950/10 px-2 py-1.5 shadow-[0_-4px_20px_rgba(20,32,24,0.08)] flex items-center justify-around">
       <NavLink
         to="/farmer/dashboard"
         className={({ isActive }) =>

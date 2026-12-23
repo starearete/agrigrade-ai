@@ -121,34 +121,34 @@ export const MarketplacePage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#1B5E20]">{t('marketplace.title', 'Verified B2B Crop Marketplace')}</h1>
-          <p className="text-xs text-[#526158] mt-0.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#142018] tracking-tight">{t('marketplace.title', 'Verified B2B Crop Marketplace')}</h1>
+          <p className="text-xs sm:text-sm text-[#526158] mt-1">
             {t('marketplace.subtitle', 'Discover AI-graded, computer-vision certified crop loads directly from Tamil Nadu farmers.')}
           </p>
         </div>
       </div>
 
       {/* Filter Toolbar */}
-      <div className="bg-white border border-[#C5E6CC] rounded-3xl p-4 shadow-xs space-y-3">
+      <div className="ag-card rounded-3xl p-4 sm:p-5 space-y-3.5">
         <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
           <div className="relative w-full sm:w-80">
-            <Search className="w-4 h-4 text-[#526158] absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-[#526158] absolute left-3.5 top-3" />
             <input
               type="text"
               placeholder={t('marketplace.searchPlaceholder', 'Search crop, variety or farmer name...')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2.5 bg-[#FCFBF5] border border-[#C5E6CC] rounded-xl text-xs font-medium focus:ring-2 focus:ring-[#2E7D32] focus:outline-none"
+              className="w-full pl-9 pr-3 py-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl text-xs font-medium text-[#142018] focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none transition-all"
             />
           </div>
 
           <div className="flex items-center gap-2 text-xs font-bold w-full sm:w-auto flex-wrap">
             <button
               onClick={() => setShowWishlistOnly(!showWishlistOnly)}
-              className={`px-3 py-2 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition-all flex items-center gap-1.5 ${
                 showWishlistOnly
                   ? 'bg-rose-50 border-rose-300 text-rose-600 shadow-2xs'
-                  : 'bg-[#FCFBF5] border-[#C5E6CC] text-[#526158] hover:bg-[#EEF8F0]'
+                  : 'bg-[#F8FAF7] border-[#D4E7D8] text-[#526158] hover:bg-[#EEF8F0]'
               }`}
             >
               <Heart className={`w-3.5 h-3.5 ${showWishlistOnly ? 'fill-rose-500 text-rose-500' : 'text-[#2E7D32]'}`} />
@@ -160,7 +160,7 @@ export const MarketplacePage: React.FC = () => {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="p-2 bg-[#FCFBF5] border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32]"
+              className="p-2 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl text-[#142018] focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none transition-all"
             >
               <option value="QUALITY">{isTa ? 'உயர்ந்த தர மதிப்பெண்' : 'Highest Quality Score'}</option>
               <option value="FRESHNESS">{isTa ? 'புதிய அறுவடை' : 'Freshness (Newest Harvest)'}</option>
@@ -170,13 +170,13 @@ export const MarketplacePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#C5E6CC]/60 text-xs font-semibold">
+        <div className="grid sm:grid-cols-3 gap-3 pt-3 border-t border-[#E3EFE6] text-xs font-semibold">
           <div>
             <label className="text-[11px] text-[#526158] block mb-1">{t('marketplace.filterByCrop', 'Crop Filter')}</label>
             <select
               value={selectedCrop}
               onChange={(e) => setSelectedCrop(e.target.value)}
-              className="w-full p-2 bg-[#FCFBF5] border border-[#C5E6CC] rounded-xl font-medium focus:ring-2 focus:ring-[#2E7D32]"
+              className="w-full p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl font-medium text-[#142018] focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none transition-all"
             >
               <option value="ALL">{t('marketplace.allCrops', 'All Crops')}</option>
               <option value="Banana">{translateCrop('Banana', language)}</option>

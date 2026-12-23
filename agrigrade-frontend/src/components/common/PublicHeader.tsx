@@ -46,19 +46,19 @@ export const PublicHeader: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-[#C5E6CC] shadow-xs">
+    <header className="sticky top-0 z-40 ag-glass border-b border-emerald-950/8 shadow-[0_1px_12px_-4px_rgba(20,32,24,0.06)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* LEFT: Logo & Subtitle */}
         <div className="flex items-center gap-3">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 bg-[#2E7D32] text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-xs">
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <div className="w-9 h-9 bg-gradient-to-br from-[#2E7D32] to-[#1B5E20] text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-sm group-hover:shadow-md transition-shadow">
               <Sprout className="w-5 h-5" />
             </div>
             <div>
-              <span className="font-extrabold text-lg text-[#1B5E20] leading-none block">
+              <span className="font-extrabold text-lg text-[#142018] leading-none block tracking-tight">
                 AgriGrade<span className="text-[#2E7D32]">.AI</span>
               </span>
-              <span className="text-[10px] text-[#526158] font-medium tracking-tight">
+              <span className="text-[10px] text-[#526158] font-semibold tracking-wide uppercase">
                 Agricultural Intelligence
               </span>
             </div>
@@ -66,20 +66,20 @@ export const PublicHeader: React.FC = () => {
         </div>
 
         {/* CENTER: Navigation Links */}
-        <nav className="hidden md:flex items-center gap-6 text-xs font-bold text-[#17201A]">
-          <a href="#product" onClick={handleNavClick('product')} className="hover:text-[#2E7D32] transition-colors">
+        <nav className="hidden md:flex items-center gap-1 text-[13px] font-semibold text-[#142018]">
+          <a href="#product" onClick={handleNavClick('product')} className="px-3 py-1.5 rounded-lg hover:bg-[#EEF8F0] hover:text-[#1B5E20] transition-colors">
             Product
           </a>
-          <a href="#how-it-works" onClick={handleNavClick('how-it-works')} className="hover:text-[#2E7D32] transition-colors">
+          <a href="#how-it-works" onClick={handleNavClick('how-it-works')} className="px-3 py-1.5 rounded-lg hover:bg-[#EEF8F0] hover:text-[#1B5E20] transition-colors">
             How It Works
           </a>
-          <a href="#ai-inspection" onClick={handleNavClick('ai-inspection')} className="hover:text-[#2E7D32] transition-colors">
+          <a href="#ai-inspection" onClick={handleNavClick('ai-inspection')} className="px-3 py-1.5 rounded-lg hover:bg-[#EEF8F0] hover:text-[#1B5E20] transition-colors">
             AI Inspection
           </a>
-          <a href="#marketplace" onClick={handleMarketplaceClick} className="hover:text-[#2E7D32] transition-colors">
+          <a href="#marketplace" onClick={handleMarketplaceClick} className="px-3 py-1.5 rounded-lg hover:bg-[#EEF8F0] hover:text-[#1B5E20] transition-colors">
             Marketplace
           </a>
-          <a href="#about" onClick={handleNavClick('about')} className="hover:text-[#2E7D32] transition-colors">
+          <a href="#about" onClick={handleNavClick('about')} className="px-3 py-1.5 rounded-lg hover:bg-[#EEF8F0] hover:text-[#1B5E20] transition-colors">
             About
           </a>
         </nav>
@@ -96,7 +96,7 @@ export const PublicHeader: React.FC = () => {
                   else if (role === 'ADMIN') navigate('/admin');
                   else navigate('/farmer/dashboard');
                 }}
-                className="px-3 py-2 bg-[#EEF8F0] border border-[#C5E6CC] text-[#1B5E20] font-bold text-xs rounded-xl hover:bg-[#DDF2E1] transition-colors flex items-center gap-1.5"
+                className="px-3.5 py-2 bg-[#EEF8F0] border border-[#C5E6CC] text-[#1B5E20] font-bold text-xs rounded-xl hover:bg-[#DDF2E1] transition-colors flex items-center gap-1.5"
               >
                 <UserCheck className="w-3.5 h-3.5" /> Workspace
               </button>
@@ -106,7 +106,7 @@ export const PublicHeader: React.FC = () => {
                   showToast('Signed out successfully.', 'info');
                   navigate('/');
                 }}
-                className="px-3 py-2 bg-red-50 text-[#B3261E] border border-red-100 font-bold text-xs rounded-xl hover:bg-red-100 transition-colors"
+                className="px-3.5 py-2 bg-rose-50 text-[#B3261E] border border-rose-200/80 font-bold text-xs rounded-xl hover:bg-rose-100 transition-colors"
               >
                 Sign Out
               </button>
@@ -115,15 +115,15 @@ export const PublicHeader: React.FC = () => {
             <div className="flex items-center gap-2.5">
               <Link
                 to="/signin"
-                className="px-4 py-2 bg-white border border-[#C5E6CC] text-[#1B5E20] font-bold text-xs rounded-xl hover:bg-[#EEF8F0] transition-colors shadow-2xs"
+                className="px-4 py-2 bg-white border border-emerald-950/12 text-[#1B5E20] font-bold text-xs rounded-xl hover:bg-[#EEF8F0] transition-colors shadow-2xs"
               >
                 Sign In
               </Link>
               <Link
                 to="/signup"
-                className="px-4 py-2 bg-[#2E7D32] hover:bg-[#1B5E20] text-white font-bold text-xs rounded-xl transition-colors shadow-xs flex items-center gap-1"
+                className="px-4 py-2 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] hover:brightness-110 text-white font-bold text-xs rounded-xl transition-all shadow-sm flex items-center gap-1.5"
               >
-                Create Account <ArrowRight className="w-3 h-3" />
+                Create Account <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           )}

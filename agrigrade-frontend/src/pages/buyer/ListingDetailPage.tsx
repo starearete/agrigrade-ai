@@ -73,25 +73,25 @@ export const ListingDetailPage: React.FC = () => {
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
-      <Link to="/buyer/marketplace" className="text-xs font-bold text-[#2E7D32] hover:underline flex items-center gap-1">
+      <Link to="/buyer/marketplace" className="text-xs font-bold text-[#2E7D32] hover:text-[#1B5E20] hover:underline flex items-center gap-1.5">
         <ArrowLeft className="w-4 h-4" /> Back to Marketplace
       </Link>
 
-      <div className="bg-white border border-[#C5E6CC] rounded-3xl p-6 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      <div className="ag-card rounded-3xl p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
+          <div className="flex items-center gap-2 mb-1.5">
             <span className="font-mono text-xs font-bold text-[#526158]">{listing.listingCode}</span>
             <StatusBadge status={listing.assignedGrade} />
           </div>
-          <h1 className="text-2xl font-extrabold text-[#1B5E20]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#142018] tracking-tight">
             {listing.cropName} – <span className="text-[#2E7D32]">{listing.varietyName}</span>
           </h1>
-          <p className="text-xs text-[#526158] flex items-center gap-1 mt-1">
+          <p className="text-xs sm:text-sm text-[#526158] flex items-center gap-1.5 mt-1">
             <MapPin className="w-3.5 h-3.5 text-[#2E7D32]" /> Farmer {listing.farmerName} • {listing.farmerDistrict} district
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+        <div className="flex flex-wrap gap-2.5 w-full sm:w-auto">
           {!(user?.fullName === listing.farmerName || user?.id === listing.farmerId) && (
             <button
               onClick={async () => {
@@ -108,7 +108,7 @@ export const ListingDetailPage: React.FC = () => {
                   showToast(err.message || 'Failed to start chat workspace.', 'error');
                 }
               }}
-              className="flex-1 sm:flex-none px-5 py-3 bg-[#EEF8F0] border border-[#C5E6CC] text-[#1B5E20] font-bold text-xs rounded-2xl hover:bg-[#DDF2E1] transition-colors flex items-center justify-center gap-2"
+              className="flex-1 sm:flex-none px-5 py-3 bg-[#EEF8F0] border border-[#CBEAD1] text-[#1B5E20] font-bold text-xs rounded-xl hover:bg-[#DDF2E1] transition-colors flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-4 h-4 text-[#2E7D32]" /> Contact Farmer
             </button>
@@ -116,7 +116,7 @@ export const ListingDetailPage: React.FC = () => {
 
           <button
             onClick={() => setShowModal(true)}
-            className="flex-1 sm:flex-none px-6 py-3 bg-[#2E7D32] text-white font-bold text-xs rounded-2xl hover:bg-[#1B5E20] transition-colors shadow-xs flex items-center justify-center gap-2"
+            className="flex-1 sm:flex-none px-6 py-3 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white font-bold text-xs rounded-xl hover:from-[#1B5E20] hover:to-[#144D19] transition-all shadow-sm hover:shadow flex items-center justify-center gap-2"
           >
             <ShoppingCart className="w-4 h-4" /> Submit Purchase Offer
           </button>
@@ -124,8 +124,8 @@ export const ListingDetailPage: React.FC = () => {
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
-        <div className="bg-white border border-[#C5E6CC] rounded-3xl p-4 shadow-xs">
-          <div className="aspect-video rounded-2xl overflow-hidden bg-[#EEF8F0] mb-3">
+        <div className="ag-card rounded-3xl p-4 sm:p-5">
+          <div className="aspect-video rounded-2xl overflow-hidden bg-[#EEF8F0] mb-3.5 border border-[#E3EFE6]">
             <img
               src={resolveImageUrl(listing.coverImageUrl || listing.images?.[0], listing.cropName)}
               alt={listing.cropName}
@@ -133,36 +133,36 @@ export const ListingDetailPage: React.FC = () => {
               onError={(e) => handleImageError(e, listing.cropName)}
             />
           </div>
-          <div className="p-3 bg-[#EEF8F0] border border-[#C5E6CC] rounded-2xl flex items-center justify-between text-xs">
-            <span className="font-bold text-[#1B5E20]">Certificate Passport:</span>
+          <div className="p-3.5 bg-[#EEF8F0] border border-[#CBEAD1] rounded-2xl flex items-center justify-between text-xs">
+            <span className="font-bold text-[#1B5E20]">Certificate Passport</span>
             <span className="font-mono text-[#2E7D32] font-bold">{listing.certificateNumber}</span>
           </div>
         </div>
 
-        <div className="bg-white border border-[#C5E6CC] rounded-3xl p-5 shadow-xs space-y-4 text-xs">
-          <h4 className="font-extrabold text-sm text-[#1B5E20] border-b border-[#C5E6CC] pb-2">
+        <div className="ag-card rounded-3xl p-5 sm:p-6 space-y-4 text-xs">
+          <h4 className="font-extrabold text-sm text-[#142018] border-b border-[#E3EFE6] pb-3">
             Inspection Metrics & Pricing
           </h4>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="p-3 bg-[#FCFBF5] border border-[#C5E6CC] rounded-xl">
-              <span className="text-[#526158] block">Asking Price:</span>
+          <div className="grid grid-cols-2 gap-3 tabular-nums">
+            <div className="p-3.5 bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl">
+              <span className="text-[#526158] block text-[11px] mb-0.5">Asking Price</span>
               <span className="font-extrabold text-sm text-[#1B5E20]">{formatCurrency(listing.askingPricePerUnit)} / KG</span>
             </div>
-            <div className="p-3 bg-[#FCFBF5] border border-[#C5E6CC] rounded-xl">
-              <span className="text-[#526158] block">Min Order Qty:</span>
-              <span className="font-bold text-[#17201A]">{listing.minimumOrderQuantity.toLocaleString()} KG</span>
+            <div className="p-3.5 bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl">
+              <span className="text-[#526158] block text-[11px] mb-0.5">Min Order Qty</span>
+              <span className="font-bold text-[#142018]">{listing.minimumOrderQuantity.toLocaleString()} KG</span>
             </div>
-            <div className="p-3 bg-[#FCFBF5] border border-[#C5E6CC] rounded-xl">
-              <span className="text-[#526158] block">Quality Score:</span>
+            <div className="p-3.5 bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl">
+              <span className="text-[#526158] block text-[11px] mb-0.5">Quality Score</span>
               <span className="font-extrabold text-[#2E7D32]">{listing.qualityScore} / 100</span>
             </div>
-            <div className="p-3 bg-[#FCFBF5] border border-[#C5E6CC] rounded-xl">
-              <span className="text-[#526158] block">Harvest Date:</span>
-              <span className="font-bold text-[#17201A]">{listing.harvestDate} ({listing.cropAgeDays}d post-harvest)</span>
+            <div className="p-3.5 bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl">
+              <span className="text-[#526158] block text-[11px] mb-0.5">Harvest Date</span>
+              <span className="font-bold text-[#142018]">{listing.harvestDate} ({listing.cropAgeDays}d post-harvest)</span>
             </div>
-            <div className="p-3 bg-[#FCFBF5] border border-[#C5E6CC] rounded-xl">
-              <span className="text-[#526158] block">Effective / Remaining Life:</span>
+            <div className="col-span-2 p-3.5 bg-[#EEF8F0]/60 border border-[#CBEAD1] rounded-2xl">
+              <span className="text-[#526158] block text-[11px] mb-0.5">Effective / Remaining Life</span>
               <span className={`font-bold ${(listing.remainingShelfLifeDays ?? listing.estimatedRemainingDays) <= 3 ? 'text-amber-600' : 'text-[#2E7D32]'}`}>
                 {listing.remainingShelfLifeDays ?? listing.estimatedRemainingDays}d left (of {listing.effectiveShelfLifeDays ?? 10}d)
               </span>

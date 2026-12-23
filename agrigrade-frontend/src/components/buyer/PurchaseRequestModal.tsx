@@ -64,39 +64,39 @@ export const PurchaseRequestModal: React.FC<PurchaseRequestModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />
+      <div className="fixed inset-0 bg-[#142018]/60 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative w-full max-w-lg bg-white border border-[#C5E6CC] rounded-3xl shadow-2xl overflow-hidden z-10 animate-fade-in p-6">
-        <div className="flex items-center justify-between border-b border-[#C5E6CC] pb-3 mb-4">
+      <div className="relative w-full max-w-lg ag-card rounded-3xl shadow-2xl overflow-hidden z-10 animate-fade-in p-6">
+        <div className="flex items-center justify-between border-b border-[#E3EFE6] pb-3.5 mb-4">
           <div>
-            <h3 className="font-extrabold text-lg text-[#1B5E20]">Submit B2B Purchase Request</h3>
-            <p className="text-xs text-[#526158]">
+            <h3 className="font-extrabold text-lg text-[#142018] tracking-tight">Submit B2B Purchase Request</h3>
+            <p className="text-xs text-[#526158] mt-0.5">
               {listing.cropName} ({listing.varietyName}) • Listing #{listing.listingCode}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-[#526158] hover:bg-[#EEF8F0] rounded-xl transition-colors"
+            className="p-1.5 text-[#526158] hover:bg-[#EEF8F0] hover:text-[#142018] rounded-xl transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
-          <div className="bg-[#FCFBF5] border border-[#C5E6CC] p-3 rounded-xl flex items-center justify-between">
+          <div className="bg-[#F8FAF7] border border-[#E3EFE6] p-3.5 rounded-2xl flex items-center justify-between">
             <div>
-              <span className="text-[#526158] block text-[11px]">Asking Price:</span>
-              <span className="font-bold text-[#17201A]">{formatCurrency(listing.askingPricePerUnit)} / KG</span>
+              <span className="text-[#526158] block text-[11px]">Asking Price</span>
+              <span className="font-bold text-[#142018] tabular-nums">{formatCurrency(listing.askingPricePerUnit)} / KG</span>
             </div>
-            <div>
-              <span className="text-[#526158] block text-[11px]">Available Load:</span>
-              <span className="font-bold text-[#1B5E20]">{listing.quantityRemaining.toLocaleString()} {listing.quantityUnit}</span>
+            <div className="text-right">
+              <span className="text-[#526158] block text-[11px]">Available Load</span>
+              <span className="font-bold text-[#1B5E20] tabular-nums">{listing.quantityRemaining.toLocaleString()} {listing.quantityUnit}</span>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold text-[#17201A] mb-1">Offered Price (₹ / KG)</label>
+              <label className="block font-bold text-[#142018] mb-1.5">Offered Price (₹ / KG)</label>
               <input
                 type="text"
                 inputMode="decimal"
@@ -105,11 +105,11 @@ export const PurchaseRequestModal: React.FC<PurchaseRequestModalProps> = ({
                 onChange={(e) => setOfferedPriceStr(e.target.value)}
                 onBlur={() => setOfferedPriceStr(normalizeLeadingZeros(offeredPriceStr))}
                 placeholder={`e.g. ${listing.askingPricePerUnit}`}
-                className="w-full p-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] focus:outline-none font-bold text-sm"
+                className="w-full p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none font-bold text-sm text-[#142018] transition-all tabular-nums"
               />
             </div>
             <div>
-              <label className="block font-bold text-[#17201A] mb-1">Requested Quantity ({listing.quantityUnit})</label>
+              <label className="block font-bold text-[#142018] mb-1.5">Requested Quantity ({listing.quantityUnit})</label>
               <input
                 type="text"
                 inputMode="decimal"
@@ -118,10 +118,10 @@ export const PurchaseRequestModal: React.FC<PurchaseRequestModalProps> = ({
                 onChange={(e) => setQuantityStr(e.target.value)}
                 onBlur={() => setQuantityStr(normalizeLeadingZeros(quantityStr))}
                 placeholder={`e.g. ${listing.minimumOrderQuantity || 500}`}
-                className={`w-full p-2.5 bg-white border rounded-xl focus:ring-2 focus:outline-none font-bold text-sm ${
+                className={`w-full p-2.5 bg-[#F8FAF7] border rounded-xl focus:bg-white focus:ring-4 focus:outline-none font-bold text-sm text-[#142018] transition-all tabular-nums ${
                   !quantityValidation.isValid && quantityStr.trim() !== ''
-                    ? 'border-red-500 focus:ring-red-500'
-                    : 'border-[#C5E6CC] focus:ring-[#2E7D32]'
+                    ? 'border-red-500 focus:ring-red-500/15'
+                    : 'border-[#D4E7D8] focus:border-[#2E7D32] focus:ring-[#2E7D32]/15'
                 }`}
               />
             </div>
@@ -147,11 +147,11 @@ export const PurchaseRequestModal: React.FC<PurchaseRequestModalProps> = ({
           </div>
 
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">Delivery Preference</label>
+            <label className="block font-bold text-[#142018] mb-1.5">Delivery Preference</label>
             <select
               value={delivery}
               onChange={(e) => setDelivery(e.target.value as DeliveryPreference)}
-              className="w-full p-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] font-semibold"
+              className="w-full p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none font-semibold text-[#142018] transition-all"
             >
               <option value="" disabled>-- Select Delivery Preference --</option>
               <option value="BUYER_DELIVERY_NEEDED">Buyer Transport Pickup Needed</option>

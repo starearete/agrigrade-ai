@@ -255,28 +255,28 @@ export const AdminUsersPage: React.FC = () => {
       {loading ? (
         <LoadingState message="Fetching user records..." />
       ) : users.length === 0 ? (
-        <div className="bg-white border border-[#C5E6CC] rounded-2xl p-8 text-center text-xs text-[#526158] font-bold">
+        <div className="ag-card rounded-3xl p-8 text-center text-xs text-[#526158] font-bold">
           No records found matching current search and filter parameters.
         </div>
       ) : (
-        <div className="bg-white border border-[#C5E6CC] rounded-2xl shadow-xs overflow-hidden">
+        <div className="ag-card rounded-3xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#EEF8F0] border-b border-[#C5E6CC] text-[#1B5E20] font-extrabold">
-                  <th className="p-3.5">User / Code</th>
-                  <th className="p-3.5">Role</th>
-                  <th className="p-3.5">Contact / Email</th>
-                  <th className="p-3.5">Location</th>
-                  <th className="p-3.5">Status</th>
-                  <th className="p-3.5">Verification</th>
-                  <th className="p-3.5 text-right">Actions</th>
+                <tr className="bg-[#EEF8F0]/80 border-b border-[#E3EFE6] text-[#142018] font-extrabold uppercase text-[11px] tracking-wider">
+                  <th className="p-4">User / Code</th>
+                  <th className="p-4">Role</th>
+                  <th className="p-4">Contact / Email</th>
+                  <th className="p-4">Location</th>
+                  <th className="p-4">Status</th>
+                  <th className="p-4">Verification</th>
+                  <th className="p-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EEF8F0] text-[#17201A]">
+              <tbody className="divide-y divide-[#E3EFE6] text-[#142018]">
                 {users.map((u) => (
-                  <tr key={u.id} className="hover:bg-[#FCFBF5] transition-colors">
-                    <td className="p-3.5">
+                  <tr key={u.id} className="hover:bg-[#F8FAF7] transition-colors">
+                    <td className="p-4">
                       <div className="font-extrabold text-[#1B5E20]">{u.fullName}</div>
                       <div className="text-[10px] font-mono text-[#526158]">
                         {u.farmerCode || u.buyerCode || u.publicId.slice(0, 8)}
@@ -372,35 +372,35 @@ export const AdminUsersPage: React.FC = () => {
 
       {/* User Details Modal */}
       {selectedUser && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fade-in">
-          <div className="bg-white border border-[#C5E6CC] rounded-3xl p-6 max-w-lg w-full shadow-xl space-y-4 max-h-[85vh] overflow-y-auto text-xs">
-            <div className="flex items-center justify-between border-b pb-3">
+        <div className="fixed inset-0 bg-[#142018]/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-fade-in">
+          <div className="ag-card rounded-3xl p-6 max-w-lg w-full shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto text-xs">
+            <div className="flex items-center justify-between border-b border-[#E3EFE6] pb-3.5">
               <div>
-                <h3 className="text-base font-extrabold text-[#1B5E20]">{selectedUser.fullName}</h3>
+                <h3 className="text-base font-extrabold text-[#142018]">{selectedUser.fullName}</h3>
                 <p className="text-[11px] text-[#526158]">
                   {selectedUser.role} • {selectedUser.farmerCode || selectedUser.buyerCode || 'ID: ' + selectedUser.id}
                 </p>
               </div>
               <button
                 onClick={() => setSelectedUser(null)}
-                className="p-1.5 hover:bg-gray-100 rounded-xl text-gray-500"
+                className="p-1.5 hover:bg-[#EEF8F0] rounded-xl text-[#526158] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 bg-[#FCFBF5] p-4 rounded-2xl border border-[#C5E6CC]">
+            <div className="grid grid-cols-2 gap-3 bg-[#F8FAF7] p-4 rounded-2xl border border-[#E3EFE6]">
               <div>
                 <span className="text-[10px] text-[#526158] font-bold block uppercase">Email Address</span>
-                <span className="font-semibold">{selectedUser.email || '—'}</span>
+                <span className="font-semibold text-[#142018]">{selectedUser.email || '—'}</span>
               </div>
               <div>
                 <span className="text-[10px] text-[#526158] font-bold block uppercase">Mobile Number</span>
-                <span className="font-semibold">{selectedUser.mobileNumber || '—'}</span>
+                <span className="font-semibold text-[#142018] tabular-nums">{selectedUser.mobileNumber || '—'}</span>
               </div>
               <div>
                 <span className="text-[10px] text-[#526158] font-bold block uppercase">District & Taluk</span>
-                <span className="font-semibold">{selectedUser.district}, {selectedUser.taluk}</span>
+                <span className="font-semibold text-[#142018]">{selectedUser.district}, {selectedUser.taluk}</span>
               </div>
               <div>
                 <span className="text-[10px] text-[#526158] font-bold block uppercase">Account Status</span>
@@ -410,14 +410,14 @@ export const AdminUsersPage: React.FC = () => {
               {selectedUser.role === 'FARMER' && (
                 <div className="col-span-2">
                   <span className="text-[10px] text-[#526158] font-bold block uppercase">Cultivated Acreage</span>
-                  <span className="font-semibold">{selectedUser.acreage ? selectedUser.acreage + ' Acres' : '1.5 Acres'}</span>
+                  <span className="font-semibold text-[#142018]">{selectedUser.acreage ? selectedUser.acreage + ' Acres' : '1.5 Acres'}</span>
                 </div>
               )}
 
               {selectedUser.role === 'BUYER' && (
                 <div className="col-span-2">
                   <span className="text-[10px] text-[#526158] font-bold block uppercase">Business Name & Capacity</span>
-                  <span className="font-semibold">{selectedUser.businessName || 'Wholesale Enterprise'} • Capacity: {selectedUser.buyingCapacity ? selectedUser.buyingCapacity + ' KG' : '500 KG/month'}</span>
+                  <span className="font-semibold text-[#142018]">{selectedUser.businessName || 'Wholesale Enterprise'} • Capacity: {selectedUser.buyingCapacity ? selectedUser.buyingCapacity + ' KG' : '500 KG/month'}</span>
                 </div>
               )}
             </div>
@@ -425,7 +425,7 @@ export const AdminUsersPage: React.FC = () => {
             <div className="flex justify-end">
               <button
                 onClick={() => setSelectedUser(null)}
-                className="px-4 py-2 bg-[#2E7D32] text-white font-bold rounded-xl"
+                className="px-5 py-2.5 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white font-bold rounded-xl shadow-sm"
               >
                 Close Inspector
               </button>

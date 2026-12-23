@@ -42,17 +42,17 @@ export const VerifyCertificatePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFBF5] text-[#17201A] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-[calc(100vh-4rem)] bg-[#F8FAF7] ag-grid-bg text-[#142018] p-4 sm:p-6 lg:p-10">
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2 mb-3">
-            <div className="w-10 h-10 bg-[#2E7D32] text-white rounded-xl flex items-center justify-center font-bold">
+          <Link to="/" className="inline-flex items-center gap-2.5 mb-3">
+            <div className="w-10 h-10 bg-gradient-to-br from-[#2E7D32] to-[#1B5E20] text-white rounded-xl flex items-center justify-center font-bold shadow-sm">
               <Sprout className="w-6 h-6" />
             </div>
-            <span className="font-extrabold text-xl text-[#1B5E20]">AgriGrade AI</span>
+            <span className="font-extrabold text-xl text-[#142018]">AgriGrade<span className="text-[#2E7D32]">.AI</span></span>
           </Link>
-          <h1 className="text-3xl font-extrabold text-[#1B5E20]">Public Certificate Verification</h1>
-          <p className="text-xs text-[#526158] mt-1 max-w-md mx-auto">
+          <h1 className="text-3xl font-extrabold text-[#142018]">Public Certificate Verification</h1>
+          <p className="text-xs sm:text-[13px] text-[#526158] mt-1.5 max-w-md mx-auto">
             Verify SHA-256 digital signature hashes and inspection metrics for AgriGrade AI-certified harvests.
           </p>
         </div>

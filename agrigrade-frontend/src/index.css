@@ -2,15 +2,15 @@
 
 @layer base {
   :root {
-    --bg-cream: #FCFBF5;
+    --bg-cream: #F8FAF7;
     --surface-white: #FFFFFF;
-    --surface-soft-green: #F4FAF4;
+    --surface-soft-green: #F2F8F3;
     --green-50: #EEF8F0;
     --green-100: #DDF2E1;
     --green-200: #C5E6CC;
     --primary-green: #2E7D32;
     --deep-green: #1B5E20;
-    --text-primary: #17201A;
+    --text-primary: #142018;
     --text-secondary: #526158;
     --warning: #A66A00;
     --danger: #B3261E;
@@ -23,7 +23,13 @@
     margin: 0;
     padding: 0;
     -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
     caret-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.015em;
   }
 
   /* Prevent blinking cursor caret on static non-editable elements */
@@ -36,6 +42,43 @@
   [contenteditable="true"] {
     caret-color: auto !important;
   }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Professional Surface & Card Elevation Utilities */
+.ag-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(20, 32, 24, 0.08);
+  box-shadow: 0 1px 2px rgba(20, 32, 24, 0.04), 0 6px 20px -8px rgba(27, 94, 32, 0.08);
+}
+
+.ag-card-hover {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.ag-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(46, 125, 50, 0.35);
+  box-shadow: 0 4px 12px rgba(20, 32, 24, 0.06), 0 14px 28px -10px rgba(27, 94, 32, 0.14);
+}
+
+.ag-glass {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.ag-grid-bg {
+  background-image: radial-gradient(rgba(46, 125, 50, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Custom scrollbars */
@@ -44,24 +87,24 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FCFBF5;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C5E6CC;
+  background: rgba(46, 125, 50, 0.22);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #2E7D32;
+  background: rgba(46, 125, 50, 0.45);
 }
 
 /* Utility Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.25s ease-out forwards;
+  animation: fadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes pulseGlow {

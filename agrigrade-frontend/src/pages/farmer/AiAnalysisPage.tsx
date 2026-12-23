@@ -222,24 +222,24 @@ export const AiAnalysisPage: React.FC = () => {
   if (pageState === 'NO_IMAGES') {
     return (
       <div className="max-w-xl mx-auto py-12 space-y-6">
-        <Link to={`/farmer/batches/${batch.id}`} className="text-xs font-bold text-[#2E7D32] hover:underline flex items-center gap-1">
+        <Link to={`/farmer/batches/${batch.id}`} className="text-xs font-bold text-[#2E7D32] hover:text-[#1B5E20] hover:underline flex items-center gap-1.5">
           <ArrowLeft className="w-4 h-4" /> Back to Batch Details
         </Link>
 
-        <div className="bg-white border-2 border-amber-300 rounded-3xl p-8 text-center space-y-4 shadow-sm">
+        <div className="ag-card border-amber-300/80 rounded-3xl p-8 text-center space-y-4">
           <div className="w-16 h-16 bg-amber-50 border border-amber-200 text-amber-600 rounded-2xl flex items-center justify-center mx-auto">
             <ImageIcon className="w-8 h-8" />
           </div>
-          <div className="space-y-1">
-            <h2 className="text-xl font-extrabold text-[#17201A]">Product Photos Required</h2>
-            <p className="text-xs text-[#526158] max-w-md mx-auto">
+          <div className="space-y-1.5">
+            <h2 className="text-xl font-extrabold text-[#142018] tracking-tight">Product Photos Required</h2>
+            <p className="text-xs text-[#526158] max-w-md mx-auto leading-relaxed">
               Product photos are required before AI analysis. Please upload clear photos of your {batch.cropName} harvest load to enable AI vision inspection.
             </p>
           </div>
           <div className="pt-2 flex justify-center gap-3">
             <Link
               to={`/farmer/batches/${batch.id}`}
-              className="px-6 py-3 bg-[#2E7D32] text-white font-bold text-xs rounded-xl hover:bg-[#1B5E20] shadow-xs flex items-center gap-2"
+              className="px-6 py-3 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white font-bold text-xs rounded-xl hover:from-[#1B5E20] hover:to-[#144D19] shadow-sm flex items-center gap-2 transition-all"
             >
               <ImageIcon className="w-4 h-4" /> Add Product Images
             </Link>
@@ -297,19 +297,19 @@ export const AiAnalysisPage: React.FC = () => {
         </Link>
 
         {/* Ready Header Banner */}
-        <div className="bg-white border border-[#C5E6CC] rounded-3xl p-6 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div className="ag-card rounded-3xl p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="px-3 py-1 bg-amber-50 text-amber-800 border border-amber-200 text-xs font-extrabold rounded-full flex items-center gap-1">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="px-3 py-1 bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold rounded-full flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" /> Pending AI Verification
               </span>
               <span className="font-mono text-xs text-[#526158]">#{batch.batchNumber}</span>
             </div>
-            <h1 className="text-2xl font-extrabold text-[#1B5E20]">
+            <h1 className="text-2xl font-extrabold text-[#142018] tracking-tight">
               Ready for AI Quality Inspection
             </h1>
             <p className="text-xs text-[#526158] mt-1">
-              {batch.cropName} – <span className="font-bold text-[#17201A]">{batch.varietyName}</span> • Total Harvest: <strong className="text-[#1B5E20]">{formatQuantity(batch.quantity, batch.quantityUnit)}</strong>
+              {batch.cropName} – <span className="font-bold text-[#142018]">{batch.varietyName}</span> • Total Harvest: <strong className="text-[#1B5E20] tabular-nums">{formatQuantity(batch.quantity, batch.quantityUnit)}</strong>
             </p>
           </div>
         </div>
@@ -321,9 +321,9 @@ export const AiAnalysisPage: React.FC = () => {
         )}
 
         {/* Evidence Photos to be Inspected */}
-        <div className="bg-white border border-[#C5E6CC] rounded-3xl p-6 shadow-xs space-y-3">
-          <div className="flex items-center justify-between border-b border-[#C5E6CC] pb-3">
-            <h3 className="font-extrabold text-sm text-[#1B5E20] flex items-center gap-2">
+        <div className="ag-card rounded-3xl p-6 space-y-3">
+          <div className="flex items-center justify-between border-b border-[#E3EFE6] pb-3.5">
+            <h3 className="font-extrabold text-sm text-[#142018] flex items-center gap-2">
               <ImageIcon className="w-4 h-4 text-[#2E7D32]" /> Attached Harvest Evidence ({photos.length} photos)
             </h3>
             <Link to={`/farmer/batches/${batch.id}`} className="text-xs font-bold text-[#2E7D32] hover:underline">
@@ -333,9 +333,9 @@ export const AiAnalysisPage: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3 pt-2">
             {photos.map((p) => (
-              <div key={p.id} className="aspect-square rounded-2xl overflow-hidden border border-[#C5E6CC] bg-gray-50 relative group">
-                <img src={p.previewUrl} alt={p.fileName} className="w-full h-full object-cover" />
-                <span className="absolute bottom-1 left-1 right-1 bg-black/60 text-white text-[9px] font-mono px-1 rounded truncate text-center">
+              <div key={p.id} className="aspect-square rounded-2xl overflow-hidden border border-[#E3EFE6] bg-[#F8FAF7] relative group">
+                <img src={p.previewUrl} alt={p.fileName} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                <span className="absolute bottom-1 left-1 right-1 bg-black/65 backdrop-blur-xs text-white text-[9px] font-mono px-1.5 py-0.5 rounded-md truncate text-center">
                   {p.fileName}
                 </span>
               </div>
@@ -344,27 +344,27 @@ export const AiAnalysisPage: React.FC = () => {
         </div>
 
         {/* Inspection Criteria Grid */}
-        <div className="bg-[#FCFBF5] border border-[#C5E6CC] rounded-3xl p-6 space-y-4 text-xs">
-          <h3 className="font-extrabold text-sm text-[#1B5E20]">What AgriGrade AI Evaluates:</h3>
+        <div className="ag-card bg-gradient-to-br from-[#F8FAF7] to-white rounded-3xl p-6 space-y-5 text-xs">
+          <h3 className="font-extrabold text-sm text-[#142018]">What AgriGrade AI Evaluates:</h3>
           <div className="grid sm:grid-cols-3 gap-4">
-            <div className="p-4 bg-white border border-[#C5E6CC] rounded-2xl space-y-1.5">
+            <div className="p-4 bg-white border border-[#E3EFE6] rounded-2xl space-y-1.5 shadow-2xs">
               <span className="font-extrabold text-[#1B5E20] block">1. Crop & Cultivar Identification</span>
-              <p className="text-[#526158]">Botanical feature extraction, color profiles, and shape matching against master taxonomy.</p>
+              <p className="text-[#526158] leading-relaxed">Botanical feature extraction, color profiles, and shape matching against master taxonomy.</p>
             </div>
-            <div className="p-4 bg-white border border-[#C5E6CC] rounded-2xl space-y-1.5">
+            <div className="p-4 bg-white border border-[#E3EFE6] rounded-2xl space-y-1.5 shadow-2xs">
               <span className="font-extrabold text-[#1B5E20] block">2. Surface Defect Segmentation</span>
-              <p className="text-[#526158]">Deep neural network detection of blemishes, pathogen rot, lesions, and epidermal damage.</p>
+              <p className="text-[#526158] leading-relaxed">Deep neural network detection of blemishes, pathogen rot, lesions, and epidermal damage.</p>
             </div>
-            <div className="p-4 bg-white border border-[#C5E6CC] rounded-2xl space-y-1.5">
+            <div className="p-4 bg-white border border-[#E3EFE6] rounded-2xl space-y-1.5 shadow-2xs">
               <span className="font-extrabold text-[#1B5E20] block">3. Digital Certification & Shelf Life</span>
-              <p className="text-[#526158]">Quality Index score calculation, grade-adjusted remaining shelf life, and SHA-256 digital certificate.</p>
+              <p className="text-[#526158] leading-relaxed">Quality Index score calculation, grade-adjusted remaining shelf life, and SHA-256 digital certificate.</p>
             </div>
           </div>
 
           <div className="pt-2 flex justify-center">
             <button
               onClick={executeAnalysis}
-              className="px-8 py-3.5 bg-[#2E7D32] text-white font-extrabold text-sm rounded-2xl hover:bg-[#1B5E20] transition-all shadow-md flex items-center gap-2"
+              className="px-8 py-3.5 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white font-bold text-sm rounded-2xl hover:from-[#1B5E20] hover:to-[#144D19] transition-all shadow-md hover:shadow-lg flex items-center gap-2"
             >
               <ScanLine className="w-5 h-5" /> Start AI Inspection
             </button>
@@ -392,7 +392,7 @@ export const AiAnalysisPage: React.FC = () => {
       </Link>
 
       {/* INSPECTION REPORT HEADER */}
-      <div className={`bg-white border-2 ${isRejected ? 'border-red-500' : 'border-[#2E7D32]'} rounded-3xl p-6 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4`}>
+      <div className={`ag-card ${isRejected ? 'border-red-400' : 'border-[#2E7D32]/50'} rounded-3xl p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4`}>
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-1">
             {isRejected ? (
@@ -654,8 +654,8 @@ export const AiAnalysisPage: React.FC = () => {
       />
 
       {/* Evidence Used Card */}
-      <div className="bg-white border border-[#C5E6CC] rounded-3xl p-5 shadow-xs text-xs space-y-3">
-        <h4 className="font-extrabold text-sm text-[#1B5E20] border-b border-[#C5E6CC] pb-2">
+      <div className="ag-card rounded-3xl p-6 text-xs space-y-3">
+        <h4 className="font-extrabold text-sm text-[#142018] border-b border-[#E3EFE6] pb-3">
           Evaluated Harvest Evidence ({photosUsed.length} photos)
         </h4>
         <div className="flex flex-wrap gap-3 items-center">
@@ -664,7 +664,7 @@ export const AiAnalysisPage: React.FC = () => {
               key={p.id}
               src={p.previewUrl}
               alt={p.fileName}
-              className="w-14 h-14 rounded-xl object-cover border border-[#C5E6CC] shadow-xs"
+              className="w-16 h-16 rounded-2xl object-cover border border-[#E3EFE6] shadow-2xs"
               onError={(e) => handleImageError(e, batch.cropName)}
             />
           ))}

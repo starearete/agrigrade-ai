@@ -78,23 +78,24 @@ export const FarmerDashboardPage: React.FC = () => {
   const topVerifiedBatch = verifiedBatches.length > 0 ? verifiedBatches[0] : null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white rounded-3xl p-6 sm:p-8 shadow-md flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
-          <span className="px-3 py-1 bg-white/20 backdrop-blur-xs text-white text-xs font-bold rounded-full inline-block mb-2">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#1B5E20] via-[#246A28] to-[#2E7D32] text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5">
+        <div className="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/10 blur-2xl" />
+        <div className="relative">
+          <span className="px-3 py-1 bg-white/15 border border-white/20 backdrop-blur-xs text-white text-xs font-semibold rounded-full inline-flex items-center gap-1.5 mb-2.5">
             {locationBadgeText}
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold">{isTa ? 'வணக்கம்' : 'Vanakkam'}, {translateUserName(user?.fullName, language) || (isTa ? 'விவசாயி' : 'Farmer')}!</h1>
-          <p className="text-xs sm:text-sm text-emerald-100 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{isTa ? 'வணக்கம்' : 'Vanakkam'}, {translateUserName(user?.fullName, language) || (isTa ? 'விவசாயி' : 'Farmer')}!</h1>
+          <p className="text-xs sm:text-sm text-emerald-50/90 mt-1.5 max-w-xl leading-relaxed">
             {isTa ? 'உங்கள் பண்ணை அறுவடைகள் கணினி பார்வையின் மூலம் தரப்படுத்தப்பட்டு சந்தைப்படுத்தலுக்கு தயாராக உள்ளன.' : 'Your farm batches are graded with computer vision and ready for optimal Mandi realization.'}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="relative flex flex-wrap items-center gap-2.5">
           <Link
             to="/farmer/batches/create"
-            className="px-5 py-3 bg-white text-[#1B5E20] font-bold text-xs rounded-2xl hover:bg-[#EEF8F0] transition-colors shadow-sm flex items-center gap-2 shrink-0"
+            className="px-5 py-3 bg-white text-[#1B5E20] font-bold text-xs sm:text-sm rounded-xl hover:bg-[#EEF8F0] transition-all shadow-sm hover:shadow flex items-center gap-2 shrink-0"
           >
             <ScanLine className="w-4 h-4 text-[#2E7D32]" /> {isTa ? 'AI பயிர் ஆய்வைத் தொடங்கு' : 'Start AI Crop Inspection'}
           </Link>
@@ -129,7 +130,7 @@ export const FarmerDashboardPage: React.FC = () => {
 
       {/* Quick Action & Recommendation Cards */}
       {topVerifiedBatch && (
-        <div className="bg-[#EEF8F0] border border-[#C5E6CC] rounded-3xl p-6 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="ag-card bg-gradient-to-r from-[#EEF8F0] via-[#F4FBF5] to-white border-[#CBEAD1] rounded-3xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-[#C5E6CC] text-[#1B5E20] font-bold text-xs rounded-full">
               <Award className="w-3.5 h-3.5 text-[#2E7D32]" />
@@ -166,14 +167,14 @@ export const FarmerDashboardPage: React.FC = () => {
         {/* Left Col: Batches List */}
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-extrabold text-lg text-[#1B5E20]">Recent Farm Batches</h3>
-            <Link to="/farmer/batches" className="text-xs font-bold text-[#2E7D32] hover:underline flex items-center gap-1">
-              View All ({batches.length}) <ArrowRight className="w-3 h-3" />
+            <h3 className="font-extrabold text-lg text-[#142018] tracking-tight">Recent Farm Batches</h3>
+            <Link to="/farmer/batches" className="text-xs font-bold text-[#2E7D32] hover:text-[#1B5E20] hover:underline flex items-center gap-1">
+              View All ({batches.length}) <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
           {batches.length === 0 ? (
-            <div className="bg-[#FCFBF5] border border-dashed border-[#C5E6CC] rounded-3xl p-8 text-center space-y-3">
+            <div className="ag-card border-dashed border-[#CBEAD1] rounded-3xl p-8 text-center space-y-3">
               <Package className="w-10 h-10 text-[#526158] mx-auto opacity-40" />
               <h4 className="font-extrabold text-sm text-[#17201A]">No Farm Batches Yet</h4>
               <p className="text-xs text-[#526158] max-w-sm mx-auto">
@@ -196,27 +197,27 @@ export const FarmerDashboardPage: React.FC = () => {
         </div>
 
         {/* Right Col: Live Regional Mandi Rates */}
-        <div className="bg-white border border-[#C5E6CC] rounded-3xl p-5 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-[#C5E6CC] pb-3">
+        <div className="ag-card rounded-3xl p-5 sm:p-6 space-y-4 h-fit">
+          <div className="flex items-center justify-between border-b border-[#E3EFE6] pb-3.5">
             <div>
-              <h4 className="font-extrabold text-base text-[#1B5E20]">Live Mandi Ticker</h4>
-              <p className="text-[11px] text-[#526158]">
+              <h4 className="font-extrabold text-base text-[#142018] tracking-tight">Live Mandi Ticker</h4>
+              <p className="text-xs text-[#526158] mt-0.5">
                 {farmerDistrict ? `Verified Markets for ${farmerDistrict}` : 'Regional Mandi Rates'}
               </p>
             </div>
-            <Link to="/farmer/market-recommendations" className="text-xs font-bold text-[#2E7D32] hover:underline">
+            <Link to="/farmer/market-recommendations" className="text-xs font-bold text-[#2E7D32] hover:text-[#1B5E20] hover:underline">
               All Markets
             </Link>
           </div>
 
           <div className="space-y-3">
             {displayedRates.slice(0, 3).map((m) => (
-              <div key={m.id} className="p-3 bg-[#FCFBF5] border border-[#C5E6CC] rounded-2xl text-xs">
-                <div className="flex items-center justify-between font-bold text-[#17201A] mb-1">
+              <div key={m.id} className="p-3.5 bg-[#F8FAF7] border border-[#E3EFE6] hover:border-[#B6E0BE] rounded-2xl text-xs transition-colors">
+                <div className="flex items-center justify-between font-bold text-[#142018] mb-1">
                   <span className="truncate pr-2">{m.marketName}</span>
-                  <span className="text-[#1B5E20] font-extrabold">{formatCurrency(m.modalPricePerKg)}/KG</span>
+                  <span className="text-[#1B5E20] font-extrabold tabular-nums shrink-0">{formatCurrency(m.modalPricePerKg)}/KG</span>
                 </div>
-                <div className="flex justify-between text-[11px] text-[#526158]">
+                <div className="flex justify-between text-[11px] text-[#526158] tabular-nums">
                   <span>{m.varietyName}</span>
                   <span>Min ₹{m.minPricePerKg} - Max ₹{m.maxPricePerKg}</span>
                 </div>

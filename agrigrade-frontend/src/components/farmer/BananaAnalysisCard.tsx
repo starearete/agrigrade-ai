@@ -182,9 +182,9 @@ export const BananaAnalysisCard: React.FC<BananaAnalysisProps> = ({
     : (recommendation?.action && recommendation.action !== 'REJECT' ? recommendation.action : 'SELL NOW');
 
   return (
-    <div className={`bg-white border-2 ${isRejected ? 'border-red-500' : 'border-[#2E7D32]'} rounded-3xl p-6 sm:p-8 shadow-md space-y-6`}>
+    <div className={`ag-card ${isRejected ? 'border-red-400' : 'border-[#2E7D32]/50'} rounded-3xl p-6 sm:p-8 space-y-6`}>
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#C5E6CC] pb-4 gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E3EFE6] pb-4 gap-2">
         <div className="flex items-center gap-3">
           <span className="text-3xl">
             {cropName.toLowerCase().includes('banana') ? '🍌' : cropName.toLowerCase().includes('mango') ? '🥭' : cropName.toLowerCase().includes('tomato') ? '🍅' : cropName.toLowerCase().includes('carrot') ? '🥕' : '🌾'}

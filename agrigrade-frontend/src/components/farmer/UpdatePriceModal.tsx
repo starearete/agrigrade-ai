@@ -54,20 +54,20 @@ export const UpdatePriceModal: React.FC<UpdatePriceModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />
+      <div className="fixed inset-0 bg-[#142018]/60 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative w-full max-w-md bg-white border border-[#C5E6CC] rounded-3xl shadow-2xl overflow-hidden z-10 animate-fade-in p-6">
-        <div className="flex items-center justify-between border-b border-[#C5E6CC] pb-3 mb-4">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-[#EEF8F0] text-[#1B5E20] border border-[#C5E6CC] rounded-xl flex items-center justify-center font-bold">
+      <div className="relative w-full max-w-md ag-card rounded-3xl shadow-2xl overflow-hidden z-10 animate-fade-in p-6">
+        <div className="flex items-center justify-between border-b border-[#E3EFE6] pb-3.5 mb-4">
+          <div className="flex items-center gap-2.5">
+            <div className="w-9 h-9 bg-gradient-to-br from-[#EEF8F0] to-[#D8EEDB] text-[#1B5E20] border border-[#CBEAD1] rounded-xl flex items-center justify-center font-bold">
               <Tag className="w-4 h-4 text-[#2E7D32]" />
             </div>
             <div>
-              <h3 className="font-extrabold text-base text-[#17201A]">Update Asking Price</h3>
+              <h3 className="font-extrabold text-base text-[#142018]">Update Asking Price</h3>
               <p className="text-xs text-[#526158]">{cropName} ({varietyName})</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1.5 text-gray-400 hover:text-gray-700 rounded-lg">
+          <button onClick={onClose} className="p-1.5 text-[#526158] hover:bg-[#EEF8F0] hover:text-[#142018] rounded-xl transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>

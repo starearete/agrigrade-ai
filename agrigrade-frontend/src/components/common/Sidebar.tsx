@@ -64,12 +64,12 @@ export const Sidebar: React.FC = () => {
   const items = role === 'ADMIN' ? adminNav : role === 'BUYER' ? buyerNav : farmerNav;
 
   return (
-    <aside className="hidden md:flex flex-col w-64 bg-white border-r border-[#C5E6CC] h-full overflow-y-auto p-4 shrink-0 shadow-xs">
+    <aside className="hidden md:flex flex-col w-64 bg-white/90 border-r border-emerald-950/8 h-full overflow-y-auto p-4 shrink-0">
       <div className="text-[11px] font-bold tracking-wider text-[#526158] uppercase px-3 mb-3">
         {role === 'ADMIN' ? (isTa ? 'நிர்வாக மேலாண்மை' : 'Admin Governance') : role === 'BUYER' ? (isTa ? 'வாங்குபவர் வேலைக்களம்' : 'Buyer Workspace') : (isTa ? 'விவசாயி கட்டளை மையம்' : 'Farmer Command')}
       </div>
 
-      <nav className="flex-1 space-y-1">
+      <nav className="flex-1 space-y-1.5">
         {items.map((item) => {
           const Icon = item.icon;
           return (
@@ -78,19 +78,28 @@ export const Sidebar: React.FC = () => {
               to={item.to}
               end={item.to === '/admin' || item.to === '/farmer/dashboard' || item.to === '/buyer/marketplace'}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
+                `group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[13px] transition-all ${
                   isActive
-                    ? 'bg-[#EEF8F0] text-[#1B5E20] border border-[#C5E6CC]'
-                    : 'text-[#17201A] hover:bg-[#F4FAF4] hover:text-[#2E7D32]'
+                    ? 'bg-gradient-to-r from-[#EEF8F0] to-[#E2F3E6] text-[#1B5E20] font-bold border border-[#C5E6CC] shadow-2xs'
+                    : 'text-[#526158] font-semibold hover:bg-[#F4FAF4] hover:text-[#1B5E20]'
                 }`
               }
             >
-              <Icon className="w-4 h-4 shrink-0 text-[#2E7D32]" />
-              <span className="truncate">{item.label}</span>
+              {({ isActive }) => (
+                <>
+                  <Icon className={`w-4 h-4 shrink-0 transition-colors ${isActive ? 'text-[#1B5E20]' : 'text-[#2E7D32]/80 group-hover:text-[#2E7D32]'}`} />
+                  <span className="truncate">{item.label}</span>
+                </>
+              )}
             </NavLink>
           );
         })}
       </nav>
+
+      <div className="mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-[#F4FAF4] to-[#EEF8F0] border border-[#C5E6CC]/70 text-[11px]">
+        <p className="font-bold text-[#1B5E20]">Tamil Nadu Mandi Network</p>
+        <p className="text-[#526158] mt-0.5 leading-relaxed">38 Districts • AI Verified Trade</p>
+      </div>
     </aside>
   );
 };

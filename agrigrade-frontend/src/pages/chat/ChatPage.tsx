@@ -337,14 +337,14 @@ export const ChatPage: React.FC = () => {
   };
 
   return (
-    <div className="w-full h-[calc(100vh-4rem)] min-h-0 flex flex-col bg-[#F4F7F4] overflow-hidden max-w-7xl mx-auto rounded-2xl shadow-sm border border-[#C5E6CC]/80 my-1">
-      <div className="px-4 py-2.5 bg-white border-b border-[#C5E6CC] flex items-center justify-between shrink-0">
+    <div className="w-full h-[calc(100vh-5.5rem)] min-h-0 flex flex-col bg-[#F8FAF7] overflow-hidden max-w-7xl mx-auto rounded-3xl shadow-sm border border-[#D4E7D8]">
+      <div className="px-5 py-3 bg-white border-b border-[#E3EFE6] flex items-center justify-between shrink-0">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-lg font-extrabold text-[#1B5E20]">{isTa ? 'நிகழ்நேர B2B வர்த்தக உரையாடல்' : 'Real-Time B2B Trade Chat'}</h1>
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-lg font-extrabold text-[#142018] tracking-tight">{isTa ? 'நிகழ்நேர B2B வர்த்தக உரையாடல்' : 'Real-Time B2B Trade Chat'}</h1>
             <span
-              className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold flex items-center gap-1 ${
-                isConnected ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+              className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1.5 ${
+                isConnected ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'
               }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${isConnected ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />

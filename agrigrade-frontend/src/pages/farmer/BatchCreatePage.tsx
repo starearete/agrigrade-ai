@@ -303,26 +303,26 @@ export const BatchCreatePage: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#1B5E20]">Create New Harvest Batch</h1>
-          <p className="text-xs text-[#526158] mt-0.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#142018] tracking-tight">Create New Harvest Batch</h1>
+          <p className="text-xs sm:text-sm text-[#526158] mt-1">
             Enter harvest information and optionally attach product evidence photos and video for AI inspection.
           </p>
         </div>
         <Link
           to="/farmer/batches"
-          className="px-3.5 py-2 text-xs font-bold text-[#526158] hover:text-[#1B5E20] bg-white border border-[#C5E6CC] rounded-xl hover:bg-[#EEF8F0] transition-colors flex items-center gap-1.5 shadow-xs"
+          className="px-4 py-2 text-xs font-bold text-[#526158] hover:text-[#1B5E20] bg-white border border-[#D4E7D8] rounded-xl hover:bg-[#EEF8F0] transition-colors flex items-center gap-1.5 shadow-2xs self-start sm:self-auto"
         >
           <ArrowLeft className="w-4 h-4" /> Cancel
         </Link>
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-white border border-[#C5E6CC] rounded-3xl p-6 shadow-xs space-y-6 text-xs">
+      <form onSubmit={handleSubmit} className="ag-card rounded-3xl p-6 sm:p-8 space-y-6 text-xs">
         {/* Crop & Variety Selection */}
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">Target Crop</label>
+            <label className="block font-bold text-[#142018] mb-1.5">Target Crop</label>
             <select
               value={cropId}
               onChange={(e) => {
@@ -330,7 +330,7 @@ export const BatchCreatePage: React.FC = () => {
                 if (val) handleCropChange(parseInt(val, 10));
               }}
               disabled={isLoadingCrops}
-              className="w-full p-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] font-semibold"
+              className="w-full p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none font-semibold text-[#142018] transition-all"
             >
               <option value="" disabled>-- Select Target Crop --</option>
               {crops.map((c) => (
@@ -342,7 +342,7 @@ export const BatchCreatePage: React.FC = () => {
           </div>
 
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">Variety / Cultivar</label>
+            <label className="block font-bold text-[#142018] mb-1.5">Variety / Cultivar</label>
             <select
               value={varietyId}
               onChange={(e) => {
@@ -350,7 +350,7 @@ export const BatchCreatePage: React.FC = () => {
                 if (val) setVarietyId(parseInt(val, 10));
               }}
               disabled={!cropId || varieties.length === 0}
-              className="w-full p-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] font-semibold"
+              className="w-full p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none font-semibold text-[#142018] transition-all disabled:opacity-60"
             >
               <option value="" disabled>
                 {!cropId ? '-- Select Target Crop First --' : varieties.length === 0 ? 'No varieties available' : '-- Select Variety / Cultivar --'}
@@ -365,19 +365,19 @@ export const BatchCreatePage: React.FC = () => {
         </div>
 
         {/* Harvest Date & Quantity */}
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid sm:grid-cols-3 gap-4">
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">Harvest Date</label>
+            <label className="block font-bold text-[#142018] mb-1.5">Harvest Date</label>
             <input
               type="date"
               required
               value={harvestDate}
               onChange={(e) => setHarvestDate(e.target.value)}
-              className="w-full p-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] font-semibold"
+              className="w-full p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none font-semibold text-[#142018] transition-all"
             />
           </div>
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">Harvest Quantity</label>
+            <label className="block font-bold text-[#142018] mb-1.5">Harvest Quantity</label>
             <input
               type="text"
               inputMode="decimal"
@@ -386,15 +386,15 @@ export const BatchCreatePage: React.FC = () => {
               onChange={(e) => setQuantityStr(e.target.value)}
               onBlur={() => setQuantityStr(normalizeNumericInput(quantityStr))}
               placeholder="e.g. 500"
-              className="w-full p-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] font-bold"
+              className="w-full p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none font-bold text-[#142018] transition-all tabular-nums"
             />
           </div>
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">Unit</label>
+            <label className="block font-bold text-[#142018] mb-1.5">Unit</label>
             <select
               value={quantityUnit}
               onChange={(e) => setQuantityUnit(e.target.value)}
-              className="w-full p-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] font-semibold"
+              className="w-full p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none font-semibold text-[#142018] transition-all"
             >
               <option value="KG">Kilograms (KG)</option>
               <option value="TONS">Metric Tons</option>
@@ -405,11 +405,11 @@ export const BatchCreatePage: React.FC = () => {
         {/* Location & Storage */}
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">Harvest District (Tamil Nadu)</label>
+            <label className="block font-bold text-[#142018] mb-1.5">Harvest District (Tamil Nadu)</label>
             <select
               value={district}
               onChange={(e) => setDistrict(e.target.value)}
-              className="w-full p-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] font-semibold"
+              className="w-full p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none font-semibold text-[#142018] transition-all"
             >
               <option value="" disabled>-- Select Harvest District --</option>
               {districtsList.map((d) => (
@@ -421,10 +421,10 @@ export const BatchCreatePage: React.FC = () => {
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-1">
-              <label className="block font-bold text-[#17201A]">Storage Condition</label>
+            <div className="flex items-center justify-between mb-1.5">
+              <label className="block font-bold text-[#142018]">Storage Condition</label>
               {crops.find((c) => c.id === cropId)?.defaultStorageCondition && (
-                <span className="text-[10px] bg-[#EEF8F0] text-[#1B5E20] border border-[#C5E6CC] px-2 py-0.5 rounded-md font-medium">
+                <span className="text-[10px] bg-[#EEF8F0] text-[#1B5E20] border border-[#CBEAD1] px-2 py-0.5 rounded-full font-semibold">
                   💡 Recommended: {crops.find((c) => c.id === cropId)?.defaultStorageCondition}
                 </span>
               )}
@@ -432,7 +432,7 @@ export const BatchCreatePage: React.FC = () => {
             <select
               value={storageCondition}
               onChange={(e) => setStorageCondition(e.target.value as StorageCondition)}
-              className="w-full p-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] font-semibold"
+              className="w-full p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none font-semibold text-[#142018] transition-all"
             >
               <option value="" disabled>-- Select Storage Condition --</option>
               {STORAGE_OPTIONS.map((opt) => (
@@ -445,23 +445,23 @@ export const BatchCreatePage: React.FC = () => {
         </div>
 
         {/* PRODUCT EVIDENCE SECTION */}
-        <div className="border-t border-[#C5E6CC] pt-5 space-y-4">
+        <div className="border-t border-[#E3EFE6] pt-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 className="font-extrabold text-sm text-[#1B5E20] flex items-center gap-1.5">
+              <h3 className="font-extrabold text-sm text-[#142018] flex items-center gap-1.5">
                 <ImageIcon className="w-4 h-4 text-[#2E7D32]" /> Product Evidence
               </h3>
-              <p className="text-[11px] text-[#526158]">
+              <p className="text-xs text-[#526158] mt-0.5">
                 Product photos are required before AI inspection. Upload up to 10 photos and 1 video for computer vision quality analysis.
               </p>
             </div>
 
             {/* Counters */}
-            <div className="flex gap-2 text-xs font-bold shrink-0">
-              <span className="px-2.5 py-1 bg-[#EEF8F0] border border-[#C5E6CC] text-[#1B5E20] rounded-xl">
+            <div className="flex gap-2 text-xs font-bold shrink-0 tabular-nums">
+              <span className="px-3 py-1 bg-[#EEF8F0] border border-[#CBEAD1] text-[#1B5E20] rounded-full">
                 Photos: {photos.length} / 10
               </span>
-              <span className="px-2.5 py-1 bg-[#EEF8F0] border border-[#C5E6CC] text-[#1B5E20] rounded-xl">
+              <span className="px-3 py-1 bg-[#EEF8F0] border border-[#CBEAD1] text-[#1B5E20] rounded-full">
                 Video: {video ? 1 : 0} / 1
               </span>
             </div>
@@ -596,24 +596,24 @@ export const BatchCreatePage: React.FC = () => {
           )}
 
           {photos.length === 0 && !video && (
-            <div className="p-4 bg-[#FCFBF5] border border-dashed border-[#C5E6CC] rounded-2xl text-center text-xs text-[#526158]">
+            <div className="p-5 bg-[#F8FAF7] border border-dashed border-[#CBEAD1] rounded-2xl text-center text-xs text-[#526158]">
               No evidence attached yet. You can create the batch now and add evidence or run AI inspection later.
             </div>
           )}
         </div>
 
         {/* Submit & Cancel Actions */}
-        <div className="border-t border-[#C5E6CC] pt-5 flex flex-col sm:flex-row gap-3">
+        <div className="border-t border-[#E3EFE6] pt-5 flex flex-col sm:flex-row gap-3">
           <Link
             to="/farmer/batches"
-            className="w-full sm:w-1/3 py-3.5 bg-[#FCFBF5] text-[#526158] hover:text-[#17201A] font-bold rounded-2xl border border-[#C5E6CC] hover:bg-[#EEF8F0] transition-colors shadow-xs flex items-center justify-center gap-2 text-sm"
+            className="w-full sm:w-1/3 py-3.5 bg-[#F8FAF7] text-[#526158] hover:text-[#142018] font-bold rounded-xl border border-[#D4E7D8] hover:bg-[#EEF8F0] transition-colors flex items-center justify-center gap-2 text-sm"
           >
             Cancel
           </Link>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full sm:w-2/3 py-3.5 bg-[#2E7D32] text-white font-bold rounded-2xl hover:bg-[#1B5E20] transition-colors shadow-xs flex items-center justify-center gap-2 text-sm"
+            className="w-full sm:w-2/3 py-3.5 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white font-bold rounded-xl hover:from-[#1B5E20] hover:to-[#144D19] transition-all shadow-sm hover:shadow flex items-center justify-center gap-2 text-sm disabled:opacity-60"
           >
             {isSubmitting ? 'Creating Batch...' : 'Create Batch'} <ArrowRight className="w-4 h-4" />
           </button>

@@ -124,16 +124,16 @@ export const ListProductModal: React.FC<ListProductModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={step === 'SUCCESS' ? handleViewMyListing : onClose} />
+      <div className="fixed inset-0 bg-[#142018]/60 backdrop-blur-sm" onClick={step === 'SUCCESS' ? handleViewMyListing : onClose} />
 
-      <div className="relative w-full max-w-2xl bg-white border border-[#C5E6CC] rounded-3xl shadow-2xl overflow-hidden z-10 animate-fade-in flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-2xl ag-card rounded-3xl shadow-2xl overflow-hidden z-10 animate-fade-in flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="p-6 border-b border-[#C5E6CC] flex items-center justify-between bg-[#FCFBF5]">
+        <div className="p-6 border-b border-[#E3EFE6] flex items-center justify-between bg-[#F8FAF7]">
           <div>
             <span className="text-[10px] font-black text-[#2E7D32] uppercase tracking-wider block">
               {step === 'SUCCESS' ? 'LISTING PUBLISHED' : 'EXPLICIT FARMER LISTING'}
             </span>
-            <h2 className="text-xl font-extrabold text-[#1B5E20]">
+            <h2 className="text-xl font-extrabold text-[#142018] tracking-tight">
               {step === 'SUCCESS' ? 'Product Successfully Listed' : 'List Verified Product'}
             </h2>
           </div>

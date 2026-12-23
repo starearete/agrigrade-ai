@@ -17,14 +17,14 @@ export const ToastContainer: React.FC = () => {
         return (
           <div
             key={toast.id}
-            className={`flex items-start gap-3 p-4 rounded-xl shadow-lg border text-sm font-medium transition-all animate-fade-in ${
+            className={`flex items-start gap-3 p-4 rounded-2xl shadow-xl border backdrop-blur-md text-xs sm:text-sm font-medium transition-all animate-fade-in ${
               isSuccess
-                ? 'bg-white border-[#C5E6CC] text-[#1B5E20]'
+                ? 'bg-white/95 border-[#C5E6CC] text-[#1B5E20]'
                 : isError
-                ? 'bg-white border-[#F87171] text-[#B3261E]'
+                ? 'bg-white/95 border-rose-200 text-[#B3261E]'
                 : isWarning
-                ? 'bg-white border-[#FBBF24] text-[#A66A00]'
-                : 'bg-white border-[#C5E6CC] text-[#17201A]'
+                ? 'bg-white/95 border-amber-200 text-[#A66A00]'
+                : 'bg-white/95 border-[#C5E6CC] text-[#142018]'
             }`}
           >
             {isSuccess && <CheckCircle2 className="w-5 h-5 text-[#2E7D32] shrink-0 mt-0.5" />}

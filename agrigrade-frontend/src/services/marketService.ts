@@ -7,7 +7,7 @@ import {
   MarketTrendDay,
   SortMode,
 } from '../types/market';
-import { apiClient } from './apiClient';
+import { apiClient, getAiEngineBaseUrl } from './apiClient';
 import { batchService } from './batchService';
 
 export const CROP_VARIETIES_MAP: Record<string, string[]> = {
@@ -212,29 +212,32 @@ export const marketService = {
 
     let rawData: any = null;
 
-    // 1. Primary: Direct FastAPI Python AI Market Service (Port 5000)
-    try {
-      const queryParams = new URLSearchParams({
-        crop: req.cropName,
-        state: 'Tamil Nadu',
-        district: req.district || 'Coimbatore',
-        grade: req.qualityGrade,
-        quality_score: (options?.qualityScore ?? 90.0).toString(),
-        shelf_life_days: (options?.shelfLifeDays ?? 5.0).toString(),
-        quantity_kg: req.quantityKg.toString(),
-        sort_mode: req.sortMode || 'BEST_NET_REALIZATION',
-      });
+    // 1. Primary: Direct FastAPI Python AI Market Service (when configured or running locally)
+    const aiEngineBase = getAiEngineBaseUrl();
+    if (aiEngineBase) {
+      try {
+        const queryParams = new URLSearchParams({
+          crop: req.cropName,
+          state: 'Tamil Nadu',
+          district: req.district || 'Coimbatore',
+          grade: req.qualityGrade,
+          quality_score: (options?.qualityScore ?? 90.0).toString(),
+          shelf_life_days: (options?.shelfLifeDays ?? 5.0).toString(),
+          quantity_kg: req.quantityKg.toString(),
+          sort_mode: req.sortMode || 'BEST_NET_REALIZATION',
+        });
 
-      const res = await fetch(`http://127.0.0.1:5000/api/v1/market/recommendations?${queryParams.toString()}`, {
-        method: 'GET',
-        headers: { 'Accept': 'application/json' },
-      });
+        const res = await fetch(`${aiEngineBase}/api/v1/market/recommendations?${queryParams.toString()}`, {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' },
+        });
 
-      if (res.ok) {
-        rawData = await res.json();
+        if (res.ok) {
+          rawData = await res.json();
+        }
+      } catch (e) {
+        console.warn('FastAPI /api/v1/market/recommendations GET failed, trying POST/Gateway...', e);
       }
-    } catch (e) {
-      console.warn('FastAPI http://127.0.0.1:5000/api/v1/market/recommendations GET failed, trying POST/Gateway...', e);
     }
 
     // 2. Secondary: FastAPI POST or Spring Gateway POST /markets/recommendations

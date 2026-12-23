@@ -163,13 +163,13 @@ export const PricePredictionPage: React.FC = () => {
 
       {/* SECTION 1: VERIFIED BATCH SELECTOR & CONTEXT CARD */}
       {verifiedBatches.length > 0 && selectedBatch && (
-        <div className="bg-white border border-[#C5E6CC] rounded-3xl p-6 shadow-xs space-y-5">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#C5E6CC] pb-4">
+        <div className="ag-card rounded-3xl p-6 space-y-5">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-[#E3EFE6] pb-4">
             <div>
-              <h3 className="font-extrabold text-sm text-[#1B5E20] flex items-center gap-2">
+              <h3 className="font-extrabold text-sm text-[#142018] flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-[#2E7D32]" /> Select AI Verified Batch
               </h3>
-              <p className="text-xs text-[#526158]">
+              <p className="text-xs text-[#526158] mt-0.5">
                 Select an existing AI-verified harvest batch to fetch variety-specific Mandi price advisories.
               </p>
             </div>
@@ -178,7 +178,7 @@ export const PricePredictionPage: React.FC = () => {
               <select
                 value={selectedBatch.id}
                 onChange={(e) => handleBatchSelect(e.target.value)}
-                className="w-full sm:w-80 p-2.5 bg-[#FCFBF5] border border-[#C5E6CC] rounded-xl font-extrabold text-xs text-[#1B5E20] focus:ring-2 focus:ring-[#2E7D32]"
+                className="w-full sm:w-80 p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl font-bold text-xs text-[#142018] focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none transition-all"
               >
                 {verifiedBatches.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -191,11 +191,11 @@ export const PricePredictionPage: React.FC = () => {
 
           {/* Selected Batch Context Summary Card */}
           <div className="space-y-4">
-            <div className="bg-[#FCFBF5] border border-[#C5E6CC] rounded-2xl p-4 text-xs space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C5E6CC] pb-2">
+            <div className="bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl p-4 sm:p-5 text-xs space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E3EFE6] pb-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono font-bold text-[#17201A]">{selectedBatch.batchNumber}</span>
-                  <span className="px-2 py-0.5 bg-[#EEF8F0] border border-[#C5E6CC] text-[#1B5E20] text-[10px] font-extrabold rounded-md flex items-center gap-1">
+                  <span className="font-mono font-bold text-[#142018]">{selectedBatch.batchNumber}</span>
+                  <span className="px-2.5 py-0.5 bg-[#EEF8F0] border border-[#CBEAD1] text-[#1B5E20] text-[10px] font-bold rounded-full flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3 text-[#2E7D32]" /> AI VERIFIED
                   </span>
                 </div>
@@ -206,23 +206,23 @@ export const PricePredictionPage: React.FC = () => {
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div>
-                  <span className="text-[#526158] text-[11px] block">Crop & Variety:</span>
+                  <span className="text-[#526158] text-[11px] block">Crop & Variety</span>
                   <span className="font-extrabold text-[#1B5E20]">
                     {selectedBatch.cropName} ({selectedBatch.varietyName})
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#526158] text-[11px] block">Quantity:</span>
-                  <span className="font-bold text-[#17201A]">
+                  <span className="text-[#526158] text-[11px] block">Quantity</span>
+                  <span className="font-bold text-[#142018] tabular-nums">
                     {formatQuantity(selectedBatch.quantity, selectedBatch.quantityUnit)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#526158] text-[11px] block">Harvest Date:</span>
-                  <span className="font-bold text-[#17201A]">{formatDate(selectedBatch.harvestDate)}</span>
+                  <span className="text-[#526158] text-[11px] block">Harvest Date</span>
+                  <span className="font-bold text-[#142018] tabular-nums">{formatDate(selectedBatch.harvestDate)}</span>
                 </div>
                 <div>
-                  <span className="text-[#526158] text-[11px] block">AI Quality Grade:</span>
+                  <span className="text-[#526158] text-[11px] block">AI Quality Grade</span>
                   <span className="font-extrabold text-[#1B5E20]">
                     {selectedAnalysis?.qualityResult?.assignedGrade
                       ? selectedAnalysis.qualityResult.assignedGrade.replace(/_/g, ' ')
@@ -231,16 +231,16 @@ export const PricePredictionPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 border-t border-[#C5E6CC]/60 text-[11px]">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2.5 border-t border-[#E3EFE6] text-[11px]">
                 <div>
                   <span className="text-[#526158]">Quality Score: </span>
-                  <strong className="text-[#2E7D32]">
+                  <strong className="text-[#2E7D32] tabular-nums">
                     {selectedAnalysis?.qualityResult?.qualityScore || 92.5}%
                   </strong>
                 </div>
                 <div>
                   <span className="text-[#526158]">Remaining Shelf Life: </span>
-                  <strong className="text-[#1B5E20]">
+                  <strong className="text-[#1B5E20] tabular-nums">
                     {selectedAnalysis?.shelfLifePrediction?.estimatedRemainingDays || 6} Days
                   </strong>
                 </div>
@@ -306,36 +306,36 @@ export const PricePredictionPage: React.FC = () => {
       {prediction && !isGenerating && !hasError && (
         <div className="space-y-6 animate-fade-in">
           {/* Main Price Advisory Card */}
-          <div className="bg-white border-2 border-[#2E7D32] rounded-3xl p-6 shadow-sm grid md:grid-cols-3 gap-6 items-center">
+          <div className="ag-card border-[#2E7D32]/50 rounded-3xl p-6 grid md:grid-cols-3 gap-6 items-center">
             <div className="md:col-span-2 space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 bg-[#EEF8F0] text-[#1B5E20] text-xs font-extrabold rounded-full border border-[#C5E6CC]">
+                <span className="px-3 py-1 bg-[#EEF8F0] text-[#1B5E20] text-xs font-bold rounded-full border border-[#CBEAD1]">
                   {prediction.cropName} ({prediction.varietyName}) Market Advisory
                 </span>
-                <span className="text-xs font-bold text-[#526158]">
+                <span className="text-xs font-bold text-[#526158] tabular-nums">
                   Confidence: <strong className="text-[#1B5E20]">{prediction.confidence || 94.5}%</strong>
                 </span>
               </div>
 
-              <h2 className="text-2xl font-extrabold text-[#17201A]">
+              <h2 className="text-2xl font-extrabold text-[#142018] tracking-tight">
                 Optimal Advisory:{' '}
                 <span className="text-[#2E7D32]">
                   {prediction.recommendation ? prediction.recommendation.replace(/_/g, ' ') : 'SELL NOW'}
                 </span>
               </h2>
 
-              <p className="text-xs text-[#526158] leading-relaxed bg-[#FCFBF5] p-3.5 rounded-2xl border border-[#C5E6CC]">
+              <p className="text-xs text-[#526158] leading-relaxed bg-[#F8FAF7] p-4 rounded-2xl border border-[#E3EFE6]">
                 {prediction.recommendationReason || 'Optimal Mandi realization window based on regional arrival trends.'}
               </p>
             </div>
 
             {/* Metric Tile */}
-            <div className="bg-[#FCFBF5] border border-[#C5E6CC] p-5 rounded-2xl text-center space-y-1">
+            <div className="bg-gradient-to-br from-[#EEF8F0] to-white border border-[#CBEAD1] p-5 rounded-2xl text-center space-y-1">
               <span className="text-xs font-bold text-[#526158] block">Forecasted Peak Rate</span>
-              <div className="text-3xl font-black text-[#1B5E20]">
+              <div className="text-3xl font-black text-[#1B5E20] tabular-nums">
                 {formatCurrency(prediction.peakPrice || prediction.currentPricePerKg || 25)} <span className="text-xs font-normal">/ KG</span>
               </div>
-              <span className={`text-[11px] font-bold flex items-center justify-center gap-1 ${
+              <span className={`text-[11px] font-bold flex items-center justify-center gap-1 tabular-nums ${
                 (prediction.priceChangeVsCurrent || 0) >= 0 ? 'text-[#2E7D32]' : 'text-[#B3261E]'
               }`}>
                 {(prediction.priceChangeVsCurrent || 0) >= 0 ? (
@@ -345,7 +345,7 @@ export const PricePredictionPage: React.FC = () => {
                 {(prediction.priceChangeVsCurrent || 0) >= 0 ? '+' : ''}
                 {formatCurrency(prediction.priceChangeVsCurrent || 0)} ({prediction.priceChangePercent || 0}%)
               </span>
-              <p className="text-[10px] text-[#526158] pt-1">
+              <p className="text-[11px] text-[#526158] pt-1 tabular-nums">
                 Peak expected on {formatDate(prediction.peakDate || new Date().toISOString())}
               </p>
             </div>
@@ -353,39 +353,39 @@ export const PricePredictionPage: React.FC = () => {
 
           {/* Key Metrics Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
-            <div className="bg-white border border-[#C5E6CC] p-4 rounded-2xl shadow-xs">
+            <div className="ag-card ag-card-hover p-4 rounded-2xl">
               <span className="text-[#526158] font-bold text-[11px] block">Current Mandi Rate</span>
-              <span className="text-xl font-extrabold text-[#17201A] mt-1 block">
+              <span className="text-xl font-extrabold text-[#142018] mt-1 block tabular-nums">
                 {formatCurrency(prediction.currentPricePerKg)} / KG
               </span>
             </div>
 
-            <div className="bg-white border border-[#C5E6CC] p-4 rounded-2xl shadow-xs">
+            <div className="ag-card ag-card-hover p-4 rounded-2xl">
               <span className="text-[#526158] font-bold text-[11px] block">Peak Rate Window</span>
-              <span className="text-xl font-extrabold text-[#1B5E20] mt-1 block">
+              <span className="text-xl font-extrabold text-[#1B5E20] mt-1 block tabular-nums">
                 {formatCurrency(prediction.peakPrice)} / KG
               </span>
             </div>
 
-            <div className="bg-white border border-[#C5E6CC] p-4 rounded-2xl shadow-xs">
+            <div className="ag-card ag-card-hover p-4 rounded-2xl">
               <span className="text-[#526158] font-bold text-[11px] block">Expected Arrival</span>
-              <span className="text-sm font-extrabold text-[#17201A] mt-1 block">
+              <span className="text-sm font-extrabold text-[#142018] mt-1 block">
                 {prediction.expectedMandiArrival}
               </span>
             </div>
 
-            <div className="bg-white border border-[#C5E6CC] p-4 rounded-2xl shadow-xs">
+            <div className="ag-card ag-card-hover p-4 rounded-2xl">
               <span className="text-[#526158] font-bold text-[11px] block">Batch Load Value</span>
-              <span className="text-xl font-extrabold text-[#2E7D32] mt-1 block">
+              <span className="text-xl font-extrabold text-[#2E7D32] mt-1 block tabular-nums">
                 {formatCurrency((prediction.currentPricePerKg || 0) * (prediction.quantityKg || 0))}
               </span>
             </div>
           </div>
 
           {/* 7-Day Projected Mandi Price Outlook Table */}
-          <div className="bg-white border border-[#C5E6CC] rounded-3xl p-6 shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-[#C5E6CC] pb-3">
-              <h3 className="font-extrabold text-base text-[#1B5E20] flex items-center gap-2">
+          <div className="ag-card rounded-3xl p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E3EFE6] pb-3.5">
+              <h3 className="font-extrabold text-base text-[#142018] flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-[#2E7D32]" /> 7-Day Projected Mandi Price Outlook
               </h3>
               <span className="text-xs font-bold text-[#526158]">
@@ -396,21 +396,21 @@ export const PricePredictionPage: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#C5E6CC] text-[#526158] font-bold uppercase text-[11px]">
-                    <th className="py-2.5 px-3">Date</th>
-                    <th className="py-2.5 px-3">Projected Rate</th>
-                    <th className="py-2.5 px-3">Expected Range</th>
-                    <th className="py-2.5 px-3">Mandi Arrival</th>
-                    <th className="py-2.5 px-3">Advisory Action</th>
+                  <tr className="border-b border-[#E3EFE6] text-[#526158] font-bold uppercase text-[11px]">
+                    <th className="py-3 px-3">Date</th>
+                    <th className="py-3 px-3">Projected Rate</th>
+                    <th className="py-3 px-3">Expected Range</th>
+                    <th className="py-3 px-3">Mandi Arrival</th>
+                    <th className="py-3 px-3">Advisory Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 font-medium">
+                <tbody className="divide-y divide-[#E3EFE6]/70 font-medium tabular-nums">
                   {prediction.forecastedPrices.map((day) => (
                     <tr
                       key={day.date}
-                      className={day.dayIndex === 0 ? 'bg-[#EEF8F0]' : 'hover:bg-[#FCFBF5] transition-colors'}
+                      className={day.dayIndex === 0 ? 'bg-[#EEF8F0]' : 'hover:bg-[#F8FAF7] transition-colors'}
                     >
-                      <td className="py-3 px-3 font-bold text-[#17201A]">
+                      <td className="py-3 px-3 font-bold text-[#142018]">
                         {day.dayLabel} ({formatDate(day.date)})
                       </td>
                       <td className="py-3 px-3 font-extrabold text-[#1B5E20]">
@@ -424,7 +424,7 @@ export const PricePredictionPage: React.FC = () => {
                       </td>
                       <td className="py-3 px-3">
                         <span
-                          className={`px-2.5 py-1 font-bold rounded-lg text-[10px] ${
+                          className={`px-2.5 py-1 font-bold rounded-full text-[10px] ${
                             day.advisory === 'SELL_NOW'
                               ? 'bg-[#2E7D32] text-white'
                               : day.advisory === 'EXCELLENT'

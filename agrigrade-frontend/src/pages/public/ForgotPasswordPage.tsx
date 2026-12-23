@@ -28,14 +28,14 @@ export const ForgotPasswordPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FCFBF5] p-4 sm:p-6">
-      <div className="max-w-md w-full bg-white border border-[#C5E6CC] rounded-3xl p-6 sm:p-8 shadow-lg animate-fade-in">
+    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-[#F8FAF7] ag-grid-bg p-4 sm:p-6">
+      <div className="max-w-md w-full ag-card rounded-3xl p-6 sm:p-8 shadow-xl animate-fade-in">
         <div className="text-center mb-6">
-          <div className="w-12 h-12 bg-[#2E7D32] text-white rounded-2xl flex items-center justify-center mx-auto mb-3">
+          <div className="w-12 h-12 bg-gradient-to-br from-[#2E7D32] to-[#1B5E20] text-white rounded-2xl flex items-center justify-center mx-auto mb-3.5 shadow-md">
             <KeyRound className="w-6 h-6" />
           </div>
-          <h2 className="text-2xl font-extrabold text-[#1B5E20]">Password Recovery</h2>
-          <p className="text-xs text-[#526158] mt-1">Reset credentials via verified SMS/Email OTP</p>
+          <h2 className="text-2xl font-extrabold text-[#142018]">Password Recovery</h2>
+          <p className="text-xs sm:text-[13px] text-[#526158] mt-1">Reset credentials via verified SMS/Email OTP</p>
         </div>
 
         {step === 'REQUEST' && (

@@ -53,8 +53,8 @@ export const BuyerOrdersPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       <div>
-        <h1 className="text-2xl font-extrabold text-[#1B5E20]">Agri B2B Trade Orders</h1>
-        <p className="text-xs text-[#526158] mt-0.5">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#142018] tracking-tight">Agri B2B Trade Orders</h1>
+        <p className="text-xs sm:text-sm text-[#526158] mt-1">
           Agreed B2B trade contracts formed automatically upon purchase offer acceptance.
         </p>
       </div>
@@ -67,25 +67,25 @@ export const BuyerOrdersPage: React.FC = () => {
       ) : (
         <div className="space-y-4">
           {orders.map((order) => (
-            <div key={order.id} className="bg-white border border-[#C5E6CC] rounded-3xl p-5 shadow-xs">
-              <div className="flex justify-between items-start border-b border-[#C5E6CC] pb-3 mb-3">
+            <div key={order.id} className="ag-card ag-card-hover rounded-3xl p-5 sm:p-6">
+              <div className="flex justify-between items-start border-b border-[#E3EFE6] pb-3.5 mb-3.5">
                 <div>
-                  <span className="font-mono text-xs font-bold text-[#526158]">{order.orderNumber}</span>
-                  <h4 className="font-extrabold text-base text-[#17201A]">
+                  <span className="font-mono text-xs font-bold text-[#526158] tabular-nums">{order.orderNumber}</span>
+                  <h4 className="font-extrabold text-base text-[#142018] tracking-tight mt-0.5">
                     {order.cropName} ({order.varietyName})
                   </h4>
                 </div>
                 <StatusBadge status={order.status} />
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-[#FCFBF5] border border-[#C5E6CC] p-3 rounded-2xl text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F8FAF7] border border-[#E3EFE6] p-3.5 rounded-2xl text-xs tabular-nums">
                 <div>
                   <span className="text-[#526158] block text-[11px]">Agreed Price</span>
                   <span className="font-bold text-[#1B5E20]">{formatCurrency(order.agreedPricePerUnit)} / KG</span>
                 </div>
                 <div>
                   <span className="text-[#526158] block text-[11px]">Quantity</span>
-                  <span className="font-bold text-[#17201A]">{formatQuantity(order.quantity, order.quantityUnit)}</span>
+                  <span className="font-bold text-[#142018]">{formatQuantity(order.quantity, order.quantityUnit)}</span>
                 </div>
                 <div>
                   <span className="text-[#526158] block text-[11px]">Total Contract</span>
@@ -93,7 +93,7 @@ export const BuyerOrdersPage: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-[#526158] block text-[11px]">Contract Date</span>
-                  <span className="font-medium text-[#17201A]">{formatDate(order.createdAt)}</span>
+                  <span className="font-medium text-[#142018]">{formatDate(order.createdAt)}</span>
                 </div>
               </div>
             </div>

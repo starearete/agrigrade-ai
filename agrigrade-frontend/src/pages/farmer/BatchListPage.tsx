@@ -47,28 +47,28 @@ export const BatchListPage: React.FC = () => {
       {/* Header & Actions */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-[#1B5E20]">My Farm Batches</h1>
-          <p className="text-xs text-[#526158] mt-0.5">Manage harvested loads, AI inspection reports, and listings.</p>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#142018] tracking-tight">My Farm Batches</h1>
+          <p className="text-xs sm:text-sm text-[#526158] mt-1">Manage harvested loads, AI inspection reports, and listings.</p>
         </div>
 
         <Link
           to="/farmer/batches/create"
-          className="px-5 py-2.5 bg-[#2E7D32] text-white font-bold text-xs rounded-xl hover:bg-[#1B5E20] transition-colors shadow-xs flex items-center gap-2"
+          className="px-5 py-2.5 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white font-bold text-xs sm:text-sm rounded-xl hover:from-[#1B5E20] hover:to-[#144D19] transition-all shadow-sm hover:shadow flex items-center gap-2"
         >
           <PlusCircle className="w-4 h-4" /> Create New Batch
         </Link>
       </div>
 
       {/* Filters & Search */}
-      <div className="bg-white border border-[#C5E6CC] rounded-2xl p-3.5 shadow-xs flex flex-col sm:flex-row gap-3 items-center justify-between">
-        <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-[#526158] absolute left-3 top-2.5" />
+      <div className="ag-card rounded-2xl p-3.5 flex flex-col sm:flex-row gap-3 items-center justify-between">
+        <div className="relative w-full sm:w-80">
+          <Search className="w-4 h-4 text-[#526158] absolute left-3.5 top-2.5" />
           <input
             type="text"
             placeholder="Search crop, variety or batch #"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 bg-[#FCFBF5] border border-[#C5E6CC] rounded-xl text-xs font-medium focus:ring-2 focus:ring-[#2E7D32] focus:outline-none"
+            className="w-full pl-9 pr-3 py-2 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl text-xs font-medium text-[#142018] focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none transition-all"
           />
         </div>
 
@@ -77,10 +77,10 @@ export const BatchListPage: React.FC = () => {
             <button
               key={st}
               onClick={() => setFilterStatus(st)}
-              className={`px-3 py-1.5 rounded-xl transition-all ${
+              className={`px-3.5 py-1.5 rounded-xl transition-all whitespace-nowrap ${
                 filterStatus === st
-                  ? 'bg-[#2E7D32] text-white shadow-xs'
-                  : 'bg-[#FCFBF5] border border-[#C5E6CC] text-[#17201A] hover:bg-[#EEF8F0]'
+                  ? 'bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white shadow-xs'
+                  : 'bg-[#F8FAF7] border border-[#D4E7D8] text-[#142018] hover:bg-[#EEF8F0]'
               }`}
             >
               {st.replace(/_/g, ' ')}

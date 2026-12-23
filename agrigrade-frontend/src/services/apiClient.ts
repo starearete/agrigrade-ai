@@ -1,5 +1,20 @@
 const BASE_URL = import.meta.env.VITE_API_URL || 'https://agrigrade-backend-0g8z.onrender.com/api/v1';
 
+/**
+ * Resolves the Python AI engine origin from VITE_AI_ENGINE_URL, or falls back to
+ * local FastAPI only when running on localhost so hosted HTTPS pages avoid local probes.
+ */
+export function getAiEngineBaseUrl(): string | null {
+  const configured = (import.meta.env.VITE_AI_ENGINE_URL as string | undefined)?.trim();
+  if (configured) {
+    return configured.replace(/\/api\/v1(\/ai\/analyze)?\/?$/i, '').replace(/\/+$/, '');
+  }
+  if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+    return 'http://127.0.0.1:5000';
+  }
+  return null;
+}
+
 export class ApiError extends Error {
   status: number;
   data: any;

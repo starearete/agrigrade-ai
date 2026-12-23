@@ -25,18 +25,18 @@ export const CertificatePreviewModal: React.FC<CertificatePreviewModalProps> = (
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="fixed inset-0 bg-black/50 backdrop-blur-xs" onClick={onClose} />
+      <div className="fixed inset-0 bg-[#142018]/60 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative w-full max-w-xl bg-white border border-[#C5E6CC] rounded-3xl shadow-2xl overflow-hidden z-10 animate-fade-in p-6 sm:p-8">
+      <div className="relative w-full max-w-xl ag-card rounded-3xl shadow-2xl overflow-hidden z-10 animate-fade-in p-6 sm:p-8">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-[#526158] hover:bg-[#EEF8F0] rounded-xl transition-colors"
+          className="absolute top-4 right-4 p-2 text-[#526158] hover:bg-[#EEF8F0] hover:text-[#142018] rounded-xl transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Certificate Printable Header */}
-        <div className="border-4 border-[#2E7D32] p-6 rounded-2xl bg-[#FCFBF5] text-center relative overflow-hidden space-y-3">
+        <div className="border-2 border-[#2E7D32] p-6 rounded-2xl bg-[#F8FAF7] text-center relative overflow-hidden space-y-3">
           {/* MOCK DEVELOPMENT BADGE */}
           <div className="bg-amber-100 border border-amber-300 text-[#A66A00] font-extrabold text-[10px] uppercase py-1 px-3 rounded-full inline-flex items-center gap-1">
             <Info className="w-3 h-3" /> DEVELOPMENT / MOCK CERTIFICATE

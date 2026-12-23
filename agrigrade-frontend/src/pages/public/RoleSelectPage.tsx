@@ -6,17 +6,17 @@ export const RoleSelectPage: React.FC = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FCFBF5] p-4 sm:p-6">
-      <div className="max-w-3xl w-full bg-white border border-[#C5E6CC] rounded-3xl p-6 sm:p-10 shadow-lg text-center animate-fade-in">
-        <div className="w-12 h-12 bg-[#2E7D32] text-white rounded-2xl flex items-center justify-center mx-auto mb-3">
+    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-[#F8FAF7] ag-grid-bg p-4 sm:p-6">
+      <div className="max-w-3xl w-full ag-card rounded-3xl p-6 sm:p-10 shadow-xl text-center animate-fade-in">
+        <div className="w-12 h-12 bg-gradient-to-br from-[#2E7D32] to-[#1B5E20] text-white rounded-2xl flex items-center justify-center mx-auto mb-3.5 shadow-md">
           <Sprout className="w-7 h-7" />
         </div>
-        <h2 className="text-3xl font-extrabold text-[#1B5E20] mb-2">Select Account Role</h2>
+        <h2 className="text-3xl font-extrabold text-[#142018] mb-2">Select Account Role</h2>
         <p className="text-sm text-[#526158] max-w-md mx-auto mb-8">
           AgriGrade AI supports specialized user interfaces tailored for Farmers, B2B Buyers, and System Administrators.
         </p>
 
-        <div className="grid md:grid-cols-3 gap-6 text-left">
+        <div className="grid md:grid-cols-3 gap-5 text-left">
           {/* Farmer Card */}
           <div
             onClick={() => navigate('/login')}

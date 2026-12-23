@@ -325,16 +325,16 @@ export const BuyerProfilePage: React.FC = () => {
         </form>
       ) : (
         /* View Mode */
-        <div className="bg-white border border-[#C5E6CC] rounded-3xl p-6 sm:p-8 shadow-xs space-y-6">
-          <div className="flex items-center gap-4 border-b border-[#EEF8F0] pb-6">
-            <div className="w-16 h-16 bg-[#EEF8F0] text-[#1B5E20] border-2 border-[#C5E6CC] rounded-2xl flex items-center justify-center font-extrabold text-xl shadow-xs">
+        <div className="ag-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div className="flex items-center gap-4 border-b border-[#E3EFE6] pb-6">
+            <div className="w-16 h-16 bg-gradient-to-br from-[#2E7D32] to-[#1B5E20] text-white rounded-2xl flex items-center justify-center font-extrabold text-xl shadow-sm">
               <Building className="w-8 h-8" />
             </div>
             <div>
-              <span className="px-2.5 py-0.5 bg-[#EEF8F0] text-[#1B5E20] border border-[#C5E6CC] text-[10px] font-extrabold rounded-full uppercase tracking-wider inline-flex items-center gap-1 mb-1">
+              <span className="px-2.5 py-0.5 bg-[#EEF8F0] text-[#1B5E20] border border-[#CBEAD1] text-[10px] font-bold rounded-full uppercase tracking-wider inline-flex items-center gap-1 mb-1">
                 <ShieldCheck className="w-3 h-3 text-[#2E7D32]" /> {t('profile.verifiedBuyerBadge')}
               </span>
-              <h2 className="text-xl font-extrabold text-[#17201A]">
+              <h2 className="text-xl font-extrabold text-[#142018] tracking-tight">
                 {profile?.businessName || t('common.notProvided')}
               </h2>
               <p className="text-xs text-[#526158] font-mono">
@@ -344,36 +344,36 @@ export const BuyerProfilePage: React.FC = () => {
           </div>
 
           <div className="grid sm:grid-cols-2 gap-4 text-xs">
-            <div className="p-4 bg-[#F4FAF4] border border-[#C5E6CC] rounded-2xl">
+            <div className="p-4 bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl">
               <span className="text-[#526158] block mb-1">{t('profile.gstin')}</span>
-              <span className="font-mono font-bold text-[#17201A]">
+              <span className="font-mono font-bold text-[#142018]">
                 {profile?.gstNumber ? profile.gstNumber : t('common.notProvided')}
               </span>
             </div>
 
-            <div className="p-4 bg-[#F4FAF4] border border-[#C5E6CC] rounded-2xl">
+            <div className="p-4 bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl">
               <span className="text-[#526158] block mb-1">{t('profile.businessType')}</span>
               <span className="font-bold text-[#2E7D32]">
                 {profile?.buyerType || t('common.notProvided')}
               </span>
             </div>
 
-            <div className="p-4 bg-[#F4FAF4] border border-[#C5E6CC] rounded-2xl">
+            <div className="p-4 bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl">
               <span className="text-[#526158] block mb-1">{t('profile.mobile')}</span>
-              <span className="font-mono font-bold text-[#17201A]">
+              <span className="font-mono font-bold text-[#142018] tabular-nums">
                 {profile?.mobileNumber || user?.mobileNumber ? `+91 ${profile?.mobileNumber || user?.mobileNumber}` : t('common.notProvided')}
               </span>
             </div>
 
-            <div className="p-4 bg-[#F4FAF4] border border-[#C5E6CC] rounded-2xl">
+            <div className="p-4 bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl">
               <span className="text-[#526158] block mb-1">{t('profile.email')}</span>
-              <span className="font-bold text-[#17201A]">
+              <span className="font-bold text-[#142018]">
                 {profile?.email || user?.email || t('common.notProvided')}
               </span>
             </div>
           </div>
 
-          <div className="p-4 bg-[#F4FAF4] border border-[#C5E6CC] rounded-2xl text-xs space-y-1">
+          <div className="p-4 bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl text-xs space-y-1">
             <span className="text-[#526158] block font-bold mb-1">{t('profile.businessLocation')}</span>
             {bizAddr ? (
               <p className="font-medium text-[#17201A] leading-relaxed">

@@ -2,7 +2,7 @@ import { mockRepository } from './mockRepository';
 import { AiAnalysis, AiCertificate, QualityGrade, InspectionRecord, DiseaseDetectionResult } from '../types/ai';
 import { MediaAsset } from '../types/batch';
 import { batchService } from './batchService';
-import { apiClient } from './apiClient';
+import { apiClient, getAiEngineBaseUrl } from './apiClient';
 
 const delay = (ms: number = 400) => new Promise((res) => setTimeout(res, ms));
 
@@ -392,13 +392,13 @@ export const aiService = {
         photoBlob = await createSampleProduceJpegBlob(batch.cropName);
       }
 
-      if (photoBlob) {
+      const aiEngineBase = getAiEngineBaseUrl();
+      if (photoBlob && aiEngineBase) {
         const formData = new FormData();
         formData.append('file', photoBlob, photosUsed[0]?.fileName || `${(batch.cropName || 'harvest').toLowerCase()}.jpg`);
         if (batch.cropName) formData.append('crop_hint', batch.cropName);
 
-        const aiEngineUrl = (import.meta.env.VITE_AI_ENGINE_URL as string) || 'http://127.0.0.1:5000/api/v1/ai/analyze';
-        const pyRes = await fetch(aiEngineUrl, {
+        const pyRes = await fetch(`${aiEngineBase}/api/v1/ai/analyze`, {
           method: 'POST',
           body: formData,
         });

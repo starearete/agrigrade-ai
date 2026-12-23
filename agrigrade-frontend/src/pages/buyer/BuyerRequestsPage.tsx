@@ -74,10 +74,10 @@ export const BuyerRequestsPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       <div>
-        <h1 className="text-2xl font-extrabold text-[#1B5E20]">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#142018] tracking-tight">
           {role === 'FARMER' ? (isTa ? 'உள்வரும் வாங்குபவர் கொள்முதல் சலுகைகள்' : 'Incoming Buyer Purchase Offers') : (isTa ? 'எனது B2B கொள்முதல் கோரிக்கைகள்' : 'My B2B Purchase Requests')}
         </h1>
-        <p className="text-xs text-[#526158] mt-0.5">
+        <p className="text-xs sm:text-sm text-[#526158] mt-1">
           {role === 'FARMER'
             ? (isTa ? 'விலை சலுகைகளை மதிப்பாய்வு செய்து ஒப்பந்தங்களை ஏற்கவும்.' : 'Review price offers, accept deals to form trade orders, or modify pricing.')
             : (isTa ? 'உங்கள் சமர்ப்பிக்கப்பட்ட கொள்முதல் சலுகைகள் மற்றும் விற்பனையாளர் பதில்களைக் கண்காணிக்கவும்.' : 'Track status of your submitted purchase offers and seller responses.')}
@@ -96,38 +96,38 @@ export const BuyerRequestsPage: React.FC = () => {
       ) : (
         <div className="space-y-4">
           {requests.map((req) => (
-            <div key={req.id} className="bg-white border border-[#C5E6CC] rounded-3xl p-5 shadow-xs hover:border-[#2E7D32] transition-all">
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-[#C5E6CC] pb-3 mb-3">
+            <div key={req.id} className="ag-card ag-card-hover rounded-3xl p-5 sm:p-6">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-[#E3EFE6] pb-3.5 mb-3.5">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="font-mono text-xs font-bold text-[#526158]">Req #{req.id}</span>
+                    <span className="font-mono text-xs font-bold text-[#526158] tabular-nums">Req #{req.id}</span>
                     <StatusBadge status={req.status} size="sm" />
                   </div>
-                  <h4 className="font-extrabold text-base text-[#17201A]">
+                  <h4 className="font-extrabold text-base text-[#142018] tracking-tight">
                     {translateCrop(req.cropName, language)} ({translateVariety(req.varietyName, language)})
                   </h4>
                 </div>
 
                 <div className="text-right">
                   <span className="text-xs text-[#526158] block">{isTa ? 'மொத்த சலுகை மதிப்பு' : 'Total Offer Value'}</span>
-                  <span className="font-extrabold text-base text-[#1B5E20]">
+                  <span className="font-extrabold text-base text-[#1B5E20] tabular-nums">
                     {formatCurrency(req.offeredPricePerUnit * req.requestedQuantity)}
                   </span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-[#FCFBF5] border border-[#C5E6CC] p-3 rounded-2xl text-xs mb-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F8FAF7] border border-[#E3EFE6] p-3.5 rounded-2xl text-xs mb-3">
                 <div>
                   <span className="text-[#526158] block text-[11px]">{isTa ? 'சலுகை விலை' : 'Offered Price'}</span>
-                  <span className="font-bold text-[#1B5E20]">{formatCurrency(req.offeredPricePerUnit)} / KG</span>
+                  <span className="font-bold text-[#1B5E20] tabular-nums">{formatCurrency(req.offeredPricePerUnit)} / KG</span>
                 </div>
                 <div>
                   <span className="text-[#526158] block text-[11px]">{isTa ? 'கேட்கப்படும் விலை' : 'Asking Price'}</span>
-                  <span className="font-bold text-[#17201A]">{formatCurrency(req.askingPricePerUnit)} / KG</span>
+                  <span className="font-bold text-[#142018] tabular-nums">{formatCurrency(req.askingPricePerUnit)} / KG</span>
                 </div>
                 <div>
                   <span className="text-[#526158] block text-[11px]">{isTa ? 'கோரப்பட்ட எடை' : 'Requested Load'}</span>
-                  <span className="font-bold text-[#17201A]">{formatQuantity(req.requestedQuantity, req.quantityUnit)}</span>
+                  <span className="font-bold text-[#142018] tabular-nums">{formatQuantity(req.requestedQuantity, req.quantityUnit)}</span>
                 </div>
                 <div>
                   <span className="text-[#526158] block text-[11px]">{isTa ? 'போக்குவரத்து விநியோகம்' : 'Logistics'}</span>
@@ -136,32 +136,32 @@ export const BuyerRequestsPage: React.FC = () => {
               </div>
 
               {req.message && (
-                <div className="p-3 bg-[#EEF8F0] border border-[#C5E6CC] rounded-xl text-xs text-[#17201A] mb-3">
-                  <span className="font-bold text-[#1B5E20] block text-[11px]">{isTa ? 'வாங்குபவரிடமிருந்து குறிப்பு:' : 'Note from Buyer:'}</span>
+                <div className="p-3.5 bg-[#EEF8F0] border border-[#CBEAD1] rounded-2xl text-xs text-[#142018] mb-3">
+                  <span className="font-bold text-[#1B5E20] block text-[11px] mb-0.5">{isTa ? 'வாங்குபவரிடமிருந்து குறிப்பு:' : 'Note from Buyer:'}</span>
                   <p className="italic">{req.message}</p>
                 </div>
               )}
 
               {/* Action Buttons for Farmer */}
               {role === 'FARMER' && (
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-[#C5E6CC]/60">
+                <div className="flex flex-wrap gap-2 pt-2.5 border-t border-[#E3EFE6]">
                   {req.status === 'PENDING' && (
                     <>
                       <button
                         onClick={() => handleUpdateStatus(req.id, 'ACCEPTED')}
-                        className="flex-1 py-2 bg-[#2E7D32] text-white font-bold text-xs rounded-xl hover:bg-[#1B5E20] transition-colors flex items-center justify-center gap-1 shadow-xs"
+                        className="flex-1 py-2.5 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white font-bold text-xs rounded-xl hover:from-[#1B5E20] hover:to-[#144D19] transition-all flex items-center justify-center gap-1.5 shadow-sm"
                       >
                         <CheckCircle2 className="w-4 h-4" /> Accept Offer (Form Order)
                       </button>
                       <button
                         onClick={() => setEditingPriceReq(req)}
-                        className="py-2 px-3 bg-[#EEF8F0] border border-[#C5E6CC] text-[#1B5E20] font-bold text-xs rounded-xl hover:bg-[#DDF2E1] transition-colors flex items-center justify-center gap-1"
+                        className="py-2.5 px-3.5 bg-[#EEF8F0] border border-[#CBEAD1] text-[#1B5E20] font-bold text-xs rounded-xl hover:bg-[#DDF2E1] transition-colors flex items-center justify-center gap-1"
                       >
                         <Tag className="w-3.5 h-3.5" /> Edit Asking Price
                       </button>
                       <button
                         onClick={() => handleUpdateStatus(req.id, 'REJECTED')}
-                        className="py-2 px-3 bg-white border border-red-200 text-[#B3261E] font-bold text-xs rounded-xl hover:bg-red-50 transition-colors flex items-center justify-center gap-1"
+                        className="py-2.5 px-3.5 bg-white border border-red-200 text-[#B3261E] font-bold text-xs rounded-xl hover:bg-red-50 transition-colors flex items-center justify-center gap-1"
                       >
                         <XCircle className="w-4 h-4" /> Decline
                       </button>
@@ -170,7 +170,7 @@ export const BuyerRequestsPage: React.FC = () => {
                   {req.status !== 'PENDING' && (
                     <button
                       onClick={() => setEditingPriceReq(req)}
-                      className="py-2 px-4 bg-[#EEF8F0] border border-[#C5E6CC] text-[#1B5E20] font-bold text-xs rounded-xl hover:bg-[#DDF2E1] transition-colors flex items-center gap-1"
+                      className="py-2.5 px-4 bg-[#EEF8F0] border border-[#CBEAD1] text-[#1B5E20] font-bold text-xs rounded-xl hover:bg-[#DDF2E1] transition-colors flex items-center gap-1.5"
                     >
                       <Tag className="w-3.5 h-3.5" /> Modify Asking Price
                     </button>

@@ -276,48 +276,48 @@ export const MarketRecommendationsPage: React.FC = () => {
 
           {/* SELECTED VERIFIED BATCH CARD (Shown in BATCH mode) */}
           {viewMode === 'BATCH' && selectedBatch && (
-            <div className="bg-white border border-[#C5E6CC] rounded-3xl p-5 shadow-xs space-y-4 text-xs relative overflow-hidden">
-              <div className="flex items-start justify-between gap-2 border-b border-[#C5E6CC] pb-3">
+            <div className="ag-card rounded-3xl p-5 sm:p-6 space-y-4 text-xs relative overflow-hidden">
+              <div className="flex items-start justify-between gap-2 border-b border-[#E3EFE6] pb-3.5">
                 <div>
                   <span className="text-[10px] font-extrabold uppercase text-[#2E7D32] tracking-wider flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Selected Verified Batch
                   </span>
-                  <h3 className="font-extrabold text-lg text-[#17201A] mt-0.5">
-                    {selectedBatch.cropName} • {selectedBatch.varietyName}
+                  <h3 className="font-extrabold text-lg text-[#142018] mt-0.5 tracking-tight">
+                    {selectedBatch.cropName} • <span className="text-[#2E7D32]">{selectedBatch.varietyName}</span>
                   </h3>
                   <p className="text-xs text-[#526158]">
-                    Batch ID: <span className="font-mono font-bold text-[#17201A]">{selectedBatch.batchNumber}</span>
+                    Batch ID: <span className="font-mono font-bold text-[#142018]">{selectedBatch.batchNumber}</span>
                   </p>
                 </div>
 
                 <div className="text-right">
-                  <span className="inline-block px-3 py-1 bg-[#EEF8F0] border border-[#C5E6CC] text-[#1B5E20] font-black rounded-xl text-xs uppercase">
+                  <span className="inline-block px-3 py-1 bg-[#EEF8F0] border border-[#CBEAD1] text-[#1B5E20] font-black rounded-full text-xs uppercase">
                     {selectedAnalysis?.qualityResult?.assignedGrade.replace(/_/g, ' ') || 'GRADE A'}
                   </span>
-                  <span className="block text-[11px] font-bold text-[#526158] mt-1">
+                  <span className="block text-[11px] font-bold text-[#526158] mt-1 tabular-nums">
                     Score: {selectedAnalysis?.qualityResult?.qualityScore || 92.5}%
                   </span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#FCFBF5] border border-[#C5E6CC] p-3.5 rounded-2xl">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F8FAF7] border border-[#E3EFE6] p-4 rounded-2xl">
                 <div>
                   <span className="text-[#526158] block text-[11px]">Quantity</span>
-                  <span className="font-extrabold text-[#17201A]">{selectedBatch.quantity.toLocaleString()} {selectedBatch.quantityUnit}</span>
+                  <span className="font-extrabold text-[#142018] tabular-nums">{selectedBatch.quantity.toLocaleString()} {selectedBatch.quantityUnit}</span>
                 </div>
                 <div>
                   <span className="text-[#526158] block text-[11px]">Harvest Date</span>
-                  <span className="font-bold text-[#17201A]">{selectedBatch.harvestDate}</span>
+                  <span className="font-bold text-[#142018] tabular-nums">{selectedBatch.harvestDate}</span>
                 </div>
                 <div>
                   <span className="text-[#526158] block text-[11px]">Location</span>
-                  <span className="font-bold text-[#17201A] flex items-center gap-0.5">
+                  <span className="font-bold text-[#142018] flex items-center gap-0.5">
                     <MapPin className="w-3 h-3 text-[#2E7D32]" /> {selectedBatch.harvestLocationDistrict}
                   </span>
                 </div>
                 <div>
                   <span className="text-[#526158] block text-[11px]">Shelf Life</span>
-                  <span className="font-bold text-[#1B5E20]">
+                  <span className="font-bold text-[#1B5E20] tabular-nums">
                     ~{selectedAnalysis?.shelfLifePrediction?.estimatedRemainingDays || 7} Days
                   </span>
                 </div>
@@ -325,7 +325,7 @@ export const MarketRecommendationsPage: React.FC = () => {
 
               {selectedCert && (
                 <div className="flex items-center justify-between pt-1 text-xs text-[#526158]">
-                  <span className="flex items-center gap-1 font-semibold text-[#17201A]">
+                  <span className="flex items-center gap-1 font-semibold text-[#142018]">
                     <Award className="w-4 h-4 text-[#2E7D32]" /> Certificate: <span className="font-mono text-[#2E7D32] font-bold">{selectedCert.certificateNumber}</span>
                   </span>
 
@@ -343,10 +343,10 @@ export const MarketRecommendationsPage: React.FC = () => {
       )}
 
       {/* SECTION 2: EXPLORE OTHER CROPS — MODE 2 */}
-      <div className="bg-white border border-[#C5E6CC] rounded-3xl p-6 shadow-xs space-y-4 text-xs">
-        <div className="flex items-center justify-between border-b border-[#C5E6CC] pb-3">
+      <div className="ag-card rounded-3xl p-6 space-y-4 text-xs">
+        <div className="flex items-center justify-between border-b border-[#E3EFE6] pb-3.5">
           <div>
-            <h3 className="font-extrabold text-sm text-[#1B5E20] flex items-center gap-2">
+            <h3 className="font-extrabold text-sm text-[#142018] flex items-center gap-2">
               <Compass className="w-4.5 h-4.5 text-[#2E7D32]" /> Explore Other Crops
             </h3>
             <p className="text-xs text-[#526158] mt-0.5">
@@ -355,7 +355,7 @@ export const MarketRecommendationsPage: React.FC = () => {
           </div>
 
           {viewMode === 'EXPLORE' && (
-            <span className="px-3 py-1 bg-amber-100 text-[#A66A00] font-extrabold text-[10px] rounded-full uppercase tracking-wider border border-amber-200">
+            <span className="px-3 py-1 bg-amber-50 text-[#A66A00] font-extrabold text-[10px] rounded-full uppercase tracking-wider border border-amber-200">
               INDICATIVE MARKET VIEW
             </span>
           )}
@@ -364,11 +364,11 @@ export const MarketRecommendationsPage: React.FC = () => {
         <form onSubmit={handleExploreSubmit} className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           {/* Crop Dropdown */}
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">Crop</label>
+            <label className="block font-bold text-[#142018] mb-1.5">Crop</label>
             <select
               value={exploreCrop}
               onChange={(e) => handleCropChange(e.target.value)}
-              className="w-full p-2.5 bg-[#FCFBF5] border border-[#C5E6CC] rounded-xl font-bold focus:ring-2 focus:ring-[#2E7D32]"
+              className="w-full p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl font-bold text-[#142018] focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none transition-all"
             >
               <option value="Banana">Banana (Vazhai)</option>
               <option value="Onion">Onion (Vengayam)</option>
@@ -382,11 +382,11 @@ export const MarketRecommendationsPage: React.FC = () => {
 
           {/* Variety Dropdown */}
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">Variety / Cultivar</label>
+            <label className="block font-bold text-[#142018] mb-1.5">Variety / Cultivar</label>
             <select
               value={exploreVariety}
               onChange={(e) => setExploreVariety(e.target.value)}
-              className="w-full p-2.5 bg-[#FCFBF5] border border-[#C5E6CC] rounded-xl font-bold focus:ring-2 focus:ring-[#2E7D32]"
+              className="w-full p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl font-bold text-[#142018] focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none transition-all"
             >
               {availableVarieties.map((v) => (
                 <option key={v} value={v}>
@@ -398,27 +398,27 @@ export const MarketRecommendationsPage: React.FC = () => {
 
           {/* Quantity */}
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">Load Quantity (KG)</label>
+            <label className="block font-bold text-[#142018] mb-1.5">Load Quantity (KG)</label>
             <input
               type="number"
               step="100"
               min="100"
               value={exploreQuantity}
               onChange={(e) => setExploreQuantity(parseInt(e.target.value, 10) || 0)}
-              className="w-full p-2.5 bg-[#FCFBF5] border border-[#C5E6CC] rounded-xl font-bold focus:ring-2 focus:ring-[#2E7D32]"
+              className="w-full p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl font-bold text-[#142018] focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none transition-all tabular-nums"
             />
           </div>
 
           {/* Location / District */}
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">Origin District</label>
+            <label className="block font-bold text-[#142018] mb-1.5">Origin District</label>
             <select
               value={exploreDistrict}
               onChange={(e) => {
                 const val = e.target.value;
                 setExploreDistrict(val);
               }}
-              className="w-full p-2.5 bg-[#FCFBF5] border border-[#C5E6CC] rounded-xl font-bold focus:ring-2 focus:ring-[#2E7D32]"
+              className="w-full p-2.5 bg-[#F8FAF7] border border-[#D4E7D8] rounded-xl font-bold text-[#142018] focus:bg-white focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 focus:outline-none transition-all"
             >
               {districts && districts.length > 0 ? (
                 districts.map((d) => (
@@ -464,8 +464,8 @@ export const MarketRecommendationsPage: React.FC = () => {
       )}
 
       {/* SORTING & TEST CONTROL BAR */}
-      <div className="bg-white border border-[#C5E6CC] rounded-3xl p-4 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-        <div className="font-bold text-[#17201A]">
+      <div className="ag-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="font-bold text-[#142018]">
           {viewMode === 'BATCH' && selectedBatch ? (
             <span>
               Market Recommendations for <span className="text-[#1B5E20] font-extrabold">{selectedBatch.cropName} ({selectedBatch.varietyName})</span>
@@ -489,30 +489,30 @@ export const MarketRecommendationsPage: React.FC = () => {
           </label>
 
           <div className="flex items-center gap-2">
-            <span className="font-bold text-[#17201A] flex items-center gap-1">
+            <span className="font-bold text-[#142018] flex items-center gap-1">
               <ArrowUpDown className="w-3.5 h-3.5 text-[#2E7D32]" /> Sort:
             </span>
-            <div className="flex gap-1 bg-[#FCFBF5] border border-[#C5E6CC] p-1 rounded-xl font-bold">
+            <div className="flex gap-1 bg-[#F8FAF7] border border-[#D4E7D8] p-1 rounded-xl font-bold">
               <button
                 onClick={() => setSortMode('BEST_NET_REALIZATION')}
-                className={`px-3 py-1.5 rounded-lg transition-colors ${
-                  sortMode === 'BEST_NET_REALIZATION' ? 'bg-[#2E7D32] text-white shadow-xs' : 'text-[#17201A]'
+                className={`px-3 py-1.5 rounded-lg transition-all ${
+                  sortMode === 'BEST_NET_REALIZATION' ? 'bg-[#2E7D32] text-white shadow-xs' : 'text-[#142018] hover:bg-white'
                 }`}
               >
                 Net Profit (#1)
               </button>
               <button
                 onClick={() => setSortMode('NEAREST')}
-                className={`px-3 py-1.5 rounded-lg transition-colors ${
-                  sortMode === 'NEAREST' ? 'bg-[#2E7D32] text-white shadow-xs' : 'text-[#17201A]'
+                className={`px-3 py-1.5 rounded-lg transition-all ${
+                  sortMode === 'NEAREST' ? 'bg-[#2E7D32] text-white shadow-xs' : 'text-[#142018] hover:bg-white'
                 }`}
               >
                 Nearest
               </button>
               <button
                 onClick={() => setSortMode('HIGHEST_PRICE')}
-                className={`px-3 py-1.5 rounded-lg transition-colors ${
-                  sortMode === 'HIGHEST_PRICE' ? 'bg-[#2E7D32] text-white shadow-xs' : 'text-[#17201A]'
+                className={`px-3 py-1.5 rounded-lg transition-all ${
+                  sortMode === 'HIGHEST_PRICE' ? 'bg-[#2E7D32] text-white shadow-xs' : 'text-[#142018] hover:bg-white'
                 }`}
               >
                 Highest Price

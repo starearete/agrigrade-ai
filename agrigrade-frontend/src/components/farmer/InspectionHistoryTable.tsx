@@ -19,15 +19,15 @@ interface InspectionHistoryTableProps {
 
 export const InspectionHistoryTable: React.FC<InspectionHistoryTableProps> = ({ records }) => {
   return (
-    <div className="bg-white border border-[#C5E6CC] rounded-2xl p-5 shadow-xs">
-      <h4 className="font-extrabold text-sm text-[#1B5E20] mb-3 flex items-center gap-2">
+    <div className="ag-card rounded-3xl p-5 sm:p-6">
+      <h4 className="font-extrabold text-sm text-[#142018] mb-3.5 flex items-center gap-2">
         <CheckCircle className="w-4 h-4 text-[#2E7D32]" /> Inspection Audit & Timeline History
       </h4>
 
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr className="border-b border-[#C5E6CC] text-[#526158] font-bold uppercase text-[11px]">
+            <tr className="border-b border-[#E3EFE6] text-[#526158] font-bold uppercase text-[11px]">
               <th className="py-2.5 px-3">Inspection</th>
               <th className="py-2.5 px-3">Timestamp</th>
               <th className="py-2.5 px-3">Status</th>
@@ -36,10 +36,10 @@ export const InspectionHistoryTable: React.FC<InspectionHistoryTableProps> = ({ 
               <th className="py-2.5 px-3">Confidence</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-[#E3EFE6]/70 tabular-nums">
             {records.map((r) => (
-              <tr key={r.id} className="hover:bg-[#F4FAF4] transition-colors">
-                <td className="py-3 px-3 font-bold text-[#17201A]">{r.inspectionName}</td>
+              <tr key={r.id} className="hover:bg-[#F8FAF7] transition-colors">
+                <td className="py-3 px-3 font-bold text-[#142018]">{r.inspectionName}</td>
                 <td className="py-3 px-3 text-[#526158]">{formatDateTime(r.timestamp)}</td>
                 <td className="py-3 px-3">
                   <StatusBadge status={r.status} size="sm" />

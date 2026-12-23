@@ -1,4 +1,4 @@
-import { apiClient } from './apiClient';
+import { apiClient, getAiEngineBaseUrl } from './apiClient';
 
 export interface AdminDashboardStats {
   totalUsers: number;
@@ -112,21 +112,30 @@ export const adminService = {
   },
 
   getSystemHealth: async (): Promise<any> => {
-    try {
-      const response = await fetch('http://127.0.0.1:5000/api/v1/admin/system/health');
-      if (response.ok) return await response.json();
-    } catch (err) {
-      console.warn('Direct Python AI health check fetch failed, using gateway fallback', err);
+    const aiEngineBase = getAiEngineBaseUrl();
+    if (aiEngineBase) {
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3000);
+        const response = await fetch(`${aiEngineBase}/api/v1/admin/system/health`, { signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (response.ok) return await response.json();
+      } catch (err) {
+        console.warn('Direct Python AI health check fetch failed, using gateway fallback', err);
+      }
     }
     return await apiClient.get<any>('/admin/system/health');
   },
 
   triggerMarketRefresh: async (): Promise<any> => {
-    try {
-      const response = await fetch('http://127.0.0.1:5000/api/v1/admin/market/refresh', { method: 'POST' });
-      if (response.ok) return await response.json();
-    } catch (err) {
-      console.warn('Direct Python AI market refresh fetch failed, using gateway fallback', err);
+    const aiEngineBase = getAiEngineBaseUrl();
+    if (aiEngineBase) {
+      try {
+        const response = await fetch(`${aiEngineBase}/api/v1/admin/market/refresh`, { method: 'POST' });
+        if (response.ok) return await response.json();
+      } catch (err) {
+        console.warn('Direct Python AI market refresh fetch failed, using gateway fallback', err);
+      }
     }
     return await apiClient.post<any>('/admin/market/refresh', {});
   },

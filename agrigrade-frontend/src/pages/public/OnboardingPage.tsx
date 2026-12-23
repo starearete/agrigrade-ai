@@ -325,11 +325,11 @@ export const OnboardingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFBF5] text-[#17201A] py-10 px-4 sm:px-6">
+    <div className="min-h-[calc(100vh-4rem)] bg-[#F8FAF7] ag-grid-bg text-[#142018] py-10 px-4 sm:px-6">
       <div className="max-w-3xl mx-auto">
 
         {/* Step Indicator Card */}
-        <div className="bg-white border border-[#C5E6CC] rounded-3xl p-6 sm:p-8 shadow-xs mb-8">
+        <div className="ag-card rounded-3xl p-6 sm:p-8 shadow-xl mb-8">
           <div className="mb-6">
             <div className="flex items-center justify-between text-xs font-bold text-[#1B5E20] uppercase tracking-wider mb-2">
               <span>{t('onboarding.title')}</span>

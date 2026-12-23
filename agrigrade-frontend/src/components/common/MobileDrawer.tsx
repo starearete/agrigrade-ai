@@ -45,13 +45,11 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ isOpen, onClose }) =
   ];
 
   const adminNav = [
-    { to: '/admin', label: 'Governance Console', icon: Shield },
+    { to: '/admin/dashboard', label: 'Governance Console', icon: Shield },
     { to: '/admin/users', label: 'User Management', icon: User },
-    { to: '/admin/kyc', label: 'KYC Queue', icon: Clock },
-    { to: '/admin/crops', label: 'Crop Master', icon: Package },
-    { to: '/admin/diseases', label: 'Disease Taxonomy', icon: Activity },
-    { to: '/admin/ai-models', label: 'AI Models', icon: Shield },
-    { to: '/admin/markets', label: 'Markets Hub', icon: MapPin },
+    { to: '/admin/listings', label: 'Marketplace Moderation', icon: ShoppingBag },
+    { to: '/admin/taxonomy', label: 'Crops, Diseases & Markets', icon: Package },
+    { to: '/admin/audit-logs', label: 'Audit Logs', icon: Activity },
   ];
 
   const items = role === 'ADMIN' ? adminNav : role === 'BUYER' ? buyerNav : farmerNav;

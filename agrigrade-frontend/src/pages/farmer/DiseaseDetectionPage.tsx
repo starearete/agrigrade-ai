@@ -361,14 +361,14 @@ export const DiseaseDetectionPage: React.FC = () => {
           </div>
 
           {/* Primary CTA */}
-          <div className="border-t border-[#C5E6CC] pt-4">
+          <div className="border-t border-[#E3EFE6] pt-4">
             <button
               type="submit"
               disabled={photos.length === 0}
-              className={`w-full py-3.5 font-bold rounded-2xl transition-colors shadow-xs flex items-center justify-center gap-2 text-sm ${
+              className={`w-full py-3.5 font-bold rounded-2xl transition-all shadow-sm flex items-center justify-center gap-2 text-sm ${
                 photos.length === 0
                   ? 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed'
-                  : 'bg-[#2E7D32] text-white hover:bg-[#1B5E20]'
+                  : 'bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white hover:from-[#1B5E20] hover:to-[#144D19]'
               }`}
             >
               <Activity className="w-4 h-4" /> Analyze Foliage Evidence
@@ -382,7 +382,7 @@ export const DiseaseDetectionPage: React.FC = () => {
         <div className="space-y-6 animate-fade-in">
           {/* Low Confidence Result State */}
           {result.status === 'LOW_CONFIDENCE' && (
-            <div className="bg-white border-2 border-amber-400 rounded-3xl p-6 shadow-xs space-y-4">
+            <div className="ag-card border-amber-300 rounded-3xl p-6 space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 bg-amber-50 text-[#A66A00] rounded-2xl flex items-center justify-center border border-amber-200 shrink-0">
                   <AlertCircle className="w-7 h-7" />
@@ -391,16 +391,16 @@ export const DiseaseDetectionPage: React.FC = () => {
                   <span className="px-2.5 py-0.5 bg-amber-100 text-[#A66A00] text-[10px] font-extrabold rounded-full uppercase tracking-wider">
                     Low Confidence Identification
                   </span>
-                  <h3 className="font-extrabold text-base text-[#17201A] mt-0.5">Image Quality Below Confidence Threshold</h3>
+                  <h3 className="font-extrabold text-base text-[#142018] mt-0.5">Image Quality Below Confidence Threshold</h3>
                 </div>
               </div>
 
-              <p className="text-xs text-[#526158] leading-relaxed bg-[#FCFBF5] p-3.5 rounded-2xl border border-amber-200">
+              <p className="text-xs text-[#526158] leading-relaxed bg-[#F8FAF7] p-3.5 rounded-2xl border border-amber-200">
                 {result.rejectionReason}
               </p>
 
-              <div className="p-4 bg-[#FCFBF5] border border-[#C5E6CC] rounded-2xl text-xs space-y-1.5">
-                <span className="font-bold text-[#17201A] block">Tips for Better Foliage Diagnosis:</span>
+              <div className="p-4 bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl text-xs space-y-1.5">
+                <span className="font-bold text-[#142018] block">Tips for Better Foliage Diagnosis:</span>
                 <ul className="list-disc list-inside text-[#526158] space-y-1">
                   <li>Ensure bright, natural daylight without heavy shadows.</li>
                   <li>Focus closely on distinct leaf spots or lesion boundaries.</li>
@@ -410,7 +410,7 @@ export const DiseaseDetectionPage: React.FC = () => {
 
               <button
                 onClick={handleReset}
-                className="w-full py-3 bg-[#2E7D32] text-white font-bold rounded-xl hover:bg-[#1B5E20] transition-colors text-xs flex items-center justify-center gap-2"
+                className="w-full py-3 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white font-bold rounded-xl hover:from-[#1B5E20] hover:to-[#144D19] transition-all text-xs flex items-center justify-center gap-2"
               >
                 <RefreshCw className="w-4 h-4" /> Upload Better Photos / Retry Scan
               </button>
@@ -419,7 +419,7 @@ export const DiseaseDetectionPage: React.FC = () => {
 
           {/* Unable to Identify Result State */}
           {result.status === 'UNABLE_TO_IDENTIFY' && (
-            <div className="bg-white border-2 border-gray-300 rounded-3xl p-6 shadow-xs space-y-4">
+            <div className="ag-card rounded-3xl p-6 space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 bg-gray-100 text-gray-600 rounded-2xl flex items-center justify-center border border-gray-300 shrink-0">
                   <Info className="w-7 h-7" />
@@ -428,17 +428,17 @@ export const DiseaseDetectionPage: React.FC = () => {
                   <span className="px-2.5 py-0.5 bg-gray-200 text-gray-700 text-[10px] font-extrabold rounded-full uppercase tracking-wider">
                     Unrecognized Pattern
                   </span>
-                  <h3 className="font-extrabold text-base text-[#17201A] mt-0.5">No Pathogens Recognized</h3>
+                  <h3 className="font-extrabold text-base text-[#142018] mt-0.5">No Pathogens Recognized</h3>
                 </div>
               </div>
 
-              <p className="text-xs text-[#526158] bg-[#FCFBF5] p-3.5 rounded-2xl border border-gray-200">
+              <p className="text-xs text-[#526158] bg-[#F8FAF7] p-3.5 rounded-2xl border border-gray-200">
                 {result.rejectionReason}
               </p>
 
               <button
                 onClick={handleReset}
-                className="w-full py-3 bg-[#2E7D32] text-white font-bold rounded-xl hover:bg-[#1B5E20] transition-colors text-xs flex items-center justify-center gap-2"
+                className="w-full py-3 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white font-bold rounded-xl hover:from-[#1B5E20] hover:to-[#144D19] transition-all text-xs flex items-center justify-center gap-2"
               >
                 <RefreshCw className="w-4 h-4" /> Scan Another Sample
               </button>
@@ -447,29 +447,29 @@ export const DiseaseDetectionPage: React.FC = () => {
 
           {/* Healthy Foliage State */}
           {result.status === 'HEALTHY' && (
-            <div className="bg-white border-2 border-[#2E7D32] rounded-3xl p-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-[#C5E6CC] pb-4">
+            <div className="ag-card border-[#2E7D32]/50 rounded-3xl p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E3EFE6] pb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-[#EEF8F0] text-[#1B5E20] rounded-2xl flex items-center justify-center border border-[#C5E6CC] shrink-0">
+                  <div className="w-12 h-12 bg-[#EEF8F0] text-[#1B5E20] rounded-2xl flex items-center justify-center border border-[#CBEAD1] shrink-0">
                     <ShieldCheck className="w-7 h-7 text-[#2E7D32]" />
                   </div>
                   <div>
-                    <span className="px-2.5 py-0.5 bg-[#EEF8F0] text-[#1B5E20] text-[10px] font-extrabold rounded-full uppercase tracking-wider border border-[#C5E6CC]">
+                    <span className="px-2.5 py-0.5 bg-[#EEF8F0] text-[#1B5E20] text-[10px] font-extrabold rounded-full uppercase tracking-wider border border-[#CBEAD1]">
                       Healthy Foliage • {result.confidenceScore}% Confidence
                     </span>
-                    <h3 className="font-extrabold text-lg text-[#1B5E20] mt-0.5">No Disease Pathogens Detected</h3>
+                    <h3 className="font-extrabold text-lg text-[#142018] mt-0.5">No Disease Pathogens Detected</h3>
                   </div>
                 </div>
                 <button
                   onClick={handleReset}
-                  className="px-4 py-2 bg-[#EEF8F0] text-[#1B5E20] border border-[#C5E6CC] font-bold text-xs rounded-xl hover:bg-[#DDF2E1]"
+                  className="px-4 py-2 bg-[#EEF8F0] text-[#1B5E20] border border-[#CBEAD1] font-bold text-xs rounded-xl hover:bg-[#DDF2E1]"
                 >
                   New Scan
                 </button>
               </div>
 
-              <div className="p-4 bg-[#FCFBF5] border border-[#C5E6CC] rounded-2xl text-xs space-y-2">
-                <h4 className="font-extrabold text-sm text-[#1B5E20] flex items-center gap-1.5">
+              <div className="p-4 bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl text-xs space-y-2">
+                <h4 className="font-extrabold text-sm text-[#142018] flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#2E7D32]" /> Prevention Advisory
                 </h4>
                 <p className="text-[#526158] leading-relaxed">{result.preventionAdvisory}</p>
@@ -479,9 +479,9 @@ export const DiseaseDetectionPage: React.FC = () => {
 
           {/* COMPLETED Pathological Findings State */}
           {result.status === 'COMPLETED' && (
-            <div className="bg-white border border-[#C5E6CC] rounded-3xl p-6 shadow-xs space-y-6">
+            <div className="ag-card rounded-3xl p-6 space-y-6">
               {/* Header */}
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#C5E6CC] pb-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#E3EFE6] pb-4">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 bg-amber-50 text-[#A66A00] rounded-2xl flex items-center justify-center border border-amber-200 shrink-0">
                     <ShieldAlert className="w-7 h-7" />
@@ -491,11 +491,11 @@ export const DiseaseDetectionPage: React.FC = () => {
                       <span className="px-2.5 py-0.5 bg-amber-100 text-[#A66A00] text-[10px] font-extrabold rounded-full uppercase tracking-wider">
                         {result.overallRisk} Disease Risk • {result.confidenceScore}% Confidence
                       </span>
-                      <span className="px-2.5 py-0.5 bg-[#EEF8F0] border border-[#C5E6CC] text-[#1B5E20] text-[10px] font-extrabold rounded-full uppercase tracking-wider">
+                      <span className="px-2.5 py-0.5 bg-[#EEF8F0] border border-[#CBEAD1] text-[#1B5E20] text-[10px] font-extrabold rounded-full uppercase tracking-wider">
                         AgriGrade AI Vision Model
                       </span>
                     </div>
-                    <h3 className="font-extrabold text-xl text-[#17201A] mt-1">
+                    <h3 className="font-extrabold text-xl text-[#142018] mt-1 tracking-tight">
                       {result.primaryDiseaseName}
                     </h3>
                     <p className="text-xs italic text-[#526158]">Taxonomy: {result.scientificName}</p>
@@ -504,7 +504,7 @@ export const DiseaseDetectionPage: React.FC = () => {
 
                 <button
                   onClick={handleReset}
-                  className="px-4 py-2 bg-[#EEF8F0] border border-[#C5E6CC] text-[#1B5E20] font-bold text-xs rounded-xl hover:bg-[#DDF2E1] shrink-0 flex items-center gap-1.5"
+                  className="px-4 py-2 bg-[#EEF8F0] border border-[#CBEAD1] text-[#1B5E20] font-bold text-xs rounded-xl hover:bg-[#DDF2E1] shrink-0 flex items-center gap-1.5"
                 >
                   <RefreshCw className="w-3.5 h-3.5" /> Scan Another Crop
                 </button>
@@ -512,27 +512,27 @@ export const DiseaseDetectionPage: React.FC = () => {
 
               {/* Pathology Metrics */}
               <div className="grid sm:grid-cols-3 gap-4 text-xs">
-                <div className="p-3.5 bg-[#FCFBF5] border border-[#C5E6CC] rounded-2xl">
-                  <span className="text-[#526158] block text-[11px] font-semibold">Severity Index:</span>
-                  <div className="flex items-center gap-2 mt-1">
+                <div className="p-4 bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl">
+                  <span className="text-[#526158] block text-[11px] font-semibold">Severity Index</span>
+                  <div className="flex items-center gap-2 mt-1.5">
                     <div className="flex-1 bg-gray-200 h-2.5 rounded-full overflow-hidden">
                       <div
                         className="bg-[#A66A00] h-full rounded-full"
                         style={{ width: `${result.severityPercent}%` }}
                       />
                     </div>
-                    <span className="font-extrabold text-[#17201A]">{result.severityPercent}%</span>
+                    <span className="font-extrabold text-[#142018] tabular-nums">{result.severityPercent}%</span>
                   </div>
                 </div>
 
-                <div className="p-3.5 bg-[#FCFBF5] border border-[#C5E6CC] rounded-2xl">
-                  <span className="text-[#526158] block text-[11px] font-semibold">Affected Plant Part:</span>
-                  <span className="font-bold text-[#1B5E20] mt-1 block">{result.affectedPlantPart}</span>
+                <div className="p-4 bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl">
+                  <span className="text-[#526158] block text-[11px] font-semibold">Affected Plant Part</span>
+                  <span className="font-bold text-[#1B5E20] mt-1.5 block">{result.affectedPlantPart}</span>
                 </div>
 
-                <div className="p-3.5 bg-[#FCFBF5] border border-[#C5E6CC] rounded-2xl">
-                  <span className="text-[#526158] block text-[11px] font-semibold">Evaluated Crop:</span>
-                  <span className="font-bold text-[#17201A] mt-1 block">{result.cropName} Foliage</span>
+                <div className="p-4 bg-[#F8FAF7] border border-[#E3EFE6] rounded-2xl">
+                  <span className="text-[#526158] block text-[11px] font-semibold">Evaluated Crop</span>
+                  <span className="font-bold text-[#142018] mt-1.5 block">{result.cropName} Foliage</span>
                 </div>
               </div>
 

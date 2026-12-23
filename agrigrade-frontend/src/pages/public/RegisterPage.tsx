@@ -48,27 +48,27 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FCFBF5] p-4 sm:p-6 text-[#17201A]">
-      <div className="max-w-md w-full bg-white border border-[#C5E6CC] rounded-3xl p-6 sm:p-8 shadow-sm animate-fade-in">
+    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-[#F8FAF7] ag-grid-bg p-4 sm:p-6 text-[#142018]">
+      <div className="max-w-md w-full ag-card rounded-3xl p-6 sm:p-8 shadow-xl animate-fade-in">
         <div className="flex justify-end items-center mb-4">
           <LanguageSelector variant="compact" />
         </div>
 
         <div className="text-center mb-6">
-          <div className="w-12 h-12 bg-[#2E7D32] text-white rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-xs">
+          <div className="w-12 h-12 bg-gradient-to-br from-[#2E7D32] to-[#1B5E20] text-white rounded-2xl flex items-center justify-center mx-auto mb-3.5 shadow-md">
             <Sprout className="w-7 h-7" />
           </div>
-          <h2 className="text-2xl font-extrabold text-[#1B5E20]">{t('auth.registerTitle')}</h2>
-          <p className="text-xs text-[#526158] mt-1">{t('auth.registerSubtitle')}</p>
+          <h2 className="text-2xl font-extrabold text-[#142018]">{t('auth.registerTitle')}</h2>
+          <p className="text-xs sm:text-[13px] text-[#526158] mt-1">{t('auth.registerSubtitle')}</p>
         </div>
 
         {/* Role Toggle */}
-        <div className="grid grid-cols-2 gap-2 bg-[#F4FAF4] border border-[#C5E6CC] p-1.5 rounded-2xl mb-6 text-xs font-bold">
+        <div className="grid grid-cols-2 gap-1.5 bg-[#F4FAF4] border border-[#C5E6CC] p-1.5 rounded-2xl mb-6 text-xs font-bold">
           <button
             type="button"
             onClick={() => setRole('FARMER')}
             className={`py-2 rounded-xl transition-all ${
-              role === 'FARMER' ? 'bg-[#2E7D32] text-white shadow-xs' : 'text-[#17201A] hover:bg-[#EEF8F0]'
+              role === 'FARMER' ? 'bg-[#2E7D32] text-white shadow-xs' : 'text-[#526158] hover:text-[#142018] hover:bg-white/70'
             }`}
           >
             {t('auth.farmer')}
@@ -77,7 +77,7 @@ export const RegisterPage: React.FC = () => {
             type="button"
             onClick={() => setRole('BUYER')}
             className={`py-2 rounded-xl transition-all ${
-              role === 'BUYER' ? 'bg-[#2E7D32] text-white shadow-xs' : 'text-[#17201A] hover:bg-[#EEF8F0]'
+              role === 'BUYER' ? 'bg-[#2E7D32] text-white shadow-xs' : 'text-[#526158] hover:text-[#142018] hover:bg-white/70'
             }`}
           >
             {t('auth.buyer')}
@@ -86,92 +86,92 @@ export const RegisterPage: React.FC = () => {
 
         <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">{t('auth.fullName')} *</label>
+            <label className="block font-bold text-[#142018] mb-1">{t('auth.fullName')} *</label>
             <div className="relative">
-              <User className="w-4 h-4 text-[#526158] absolute left-3 top-3" />
+              <User className="w-4 h-4 text-[#526158] absolute left-3.5 top-3" />
               <input
                 type="text"
                 required
                 placeholder={t('auth.fullNamePlaceholder')}
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full pl-9 pr-3 py-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] focus:outline-none font-medium text-[#17201A]"
+                className="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FAF7] focus:bg-white border border-[#C5E6CC] rounded-xl focus:ring-4 focus:ring-[#2E7D32]/15 focus:border-[#2E7D32] focus:outline-none font-medium text-[#142018] transition-all"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">{t('auth.mobileNumber')} *</label>
+            <label className="block font-bold text-[#142018] mb-1">{t('auth.mobileNumber')} *</label>
             <div className="relative">
-              <Phone className="w-4 h-4 text-[#526158] absolute left-3 top-3" />
+              <Phone className="w-4 h-4 text-[#526158] absolute left-3.5 top-3" />
               <input
                 type="tel"
                 required
                 placeholder={t('auth.mobileNumberPlaceholder')}
                 value={mobileNumber}
                 onChange={(e) => setMobileNumber(e.target.value)}
-                className="w-full pl-9 pr-3 py-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] focus:outline-none font-medium text-[#17201A]"
+                className="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FAF7] focus:bg-white border border-[#C5E6CC] rounded-xl focus:ring-4 focus:ring-[#2E7D32]/15 focus:border-[#2E7D32] focus:outline-none font-medium text-[#142018] transition-all"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">{t('auth.email')}</label>
+            <label className="block font-bold text-[#142018] mb-1">{t('auth.email')}</label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-[#526158] absolute left-3 top-3" />
+              <Mail className="w-4 h-4 text-[#526158] absolute left-3.5 top-3" />
               <input
                 type="email"
                 placeholder={t('auth.emailPlaceholder')}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full pl-9 pr-3 py-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] focus:outline-none font-medium text-[#17201A]"
+                className="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FAF7] focus:bg-white border border-[#C5E6CC] rounded-xl focus:ring-4 focus:ring-[#2E7D32]/15 focus:border-[#2E7D32] focus:outline-none font-medium text-[#142018] transition-all"
               />
             </div>
           </div>
 
           {role === 'BUYER' && (
             <div>
-              <label className="block font-bold text-[#17201A] mb-1">{t('auth.businessName')} *</label>
+              <label className="block font-bold text-[#142018] mb-1">{t('auth.businessName')} *</label>
               <div className="relative">
-                <Building className="w-4 h-4 text-[#526158] absolute left-3 top-3" />
+                <Building className="w-4 h-4 text-[#526158] absolute left-3.5 top-3" />
                 <input
                   type="text"
                   required
                   placeholder="e.g. Madurai Agro Traders"
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] focus:outline-none font-medium text-[#17201A]"
+                  className="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FAF7] focus:bg-white border border-[#C5E6CC] rounded-xl focus:ring-4 focus:ring-[#2E7D32]/15 focus:border-[#2E7D32] focus:outline-none font-medium text-[#142018] transition-all"
                 />
               </div>
             </div>
           )}
 
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">{t('auth.password')} *</label>
+            <label className="block font-bold text-[#142018] mb-1">{t('auth.password')} *</label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-[#526158] absolute left-3 top-3" />
+              <Lock className="w-4 h-4 text-[#526158] absolute left-3.5 top-3" />
               <input
                 type="password"
                 required
                 placeholder={t('auth.passwordPlaceholder')}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-9 pr-3 py-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] focus:outline-none font-medium text-[#17201A]"
+                className="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FAF7] focus:bg-white border border-[#C5E6CC] rounded-xl focus:ring-4 focus:ring-[#2E7D32]/15 focus:border-[#2E7D32] focus:outline-none font-medium text-[#142018] transition-all"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-bold text-[#17201A] mb-1">{t('auth.confirmPassword')} *</label>
+            <label className="block font-bold text-[#142018] mb-1">{t('auth.confirmPassword')} *</label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-[#526158] absolute left-3 top-3" />
+              <Lock className="w-4 h-4 text-[#526158] absolute left-3.5 top-3" />
               <input
                 type="password"
                 required
                 placeholder={t('auth.confirmPasswordPlaceholder')}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full pl-9 pr-3 py-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32] focus:outline-none font-medium text-[#17201A]"
+                className="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FAF7] focus:bg-white border border-[#C5E6CC] rounded-xl focus:ring-4 focus:ring-[#2E7D32]/15 focus:border-[#2E7D32] focus:outline-none font-medium text-[#142018] transition-all"
               />
             </div>
           </div>
@@ -179,7 +179,7 @@ export const RegisterPage: React.FC = () => {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3 bg-[#2E7D32] hover:bg-[#1B5E20] text-white font-bold rounded-xl transition-colors shadow-xs flex items-center justify-center gap-2 text-sm mt-2"
+            className="w-full py-3 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] hover:brightness-110 disabled:opacity-60 text-white font-bold rounded-xl transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2 text-sm mt-2"
           >
             {isLoading ? t('common.loading') : t('auth.registerButton')} <ArrowRight className="w-4 h-4" />
           </button>

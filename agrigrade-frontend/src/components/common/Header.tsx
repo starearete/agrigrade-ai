@@ -64,25 +64,25 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileDrawer }) => {
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-white border-b border-[#C5E6CC] shadow-xs">
+    <header className="sticky top-0 z-30 ag-glass border-b border-emerald-950/8 shadow-[0_1px_12px_-4px_rgba(20,32,24,0.06)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Left: Mobile Menu Toggle + Logo */}
         <div className="flex items-center gap-3">
           <button
             onClick={onOpenMobileDrawer}
-            className="md:hidden p-2 text-[#17201A] hover:bg-[#EEF8F0] rounded-xl transition-colors"
+            className="md:hidden p-2 text-[#142018] hover:bg-[#EEF8F0] rounded-xl transition-colors"
             aria-label="Open Mobile Menu"
           >
-            <Menu className="w-6 h-6 text-[#1B5E20]" />
+            <Menu className="w-5 h-5 text-[#1B5E20]" />
           </button>
 
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="w-9 h-9 bg-[#2E7D32] text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-xs">
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <div className="w-9 h-9 bg-gradient-to-br from-[#2E7D32] to-[#1B5E20] text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-sm group-hover:shadow-md transition-shadow">
               <Sprout className="w-5 h-5" />
             </div>
             <div>
-              <span className="font-extrabold text-lg text-[#1B5E20] leading-none block">AgriGrade<span className="text-[#2E7D32]">.AI</span></span>
-              <span className="text-[10px] text-[#526158] font-medium tracking-tight">{isTa ? 'விவசாய நுண்ணறிவு' : 'Agricultural Intelligence'}</span>
+              <span className="font-extrabold text-lg text-[#142018] leading-none block tracking-tight">AgriGrade<span className="text-[#2E7D32]">.AI</span></span>
+              <span className="text-[10px] text-[#526158] font-semibold tracking-wide uppercase">{isTa ? 'விவசாய நுண்ணறிவு' : 'Agricultural Intelligence'}</span>
             </div>
           </Link>
         </div>
@@ -95,12 +95,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMobileDrawer }) => {
           <div ref={notifRef} className="relative">
             <button
               onClick={() => setShowNotifMenu(!showNotifMenu)}
-              className="p-2 text-[#17201A] hover:bg-[#EEF8F0] rounded-xl transition-colors relative"
+              className="p-2 text-[#142018] hover:bg-[#EEF8F0] border border-transparent hover:border-[#C5E6CC]/70 rounded-xl transition-all relative"
               aria-label="Notifications"
             >
               <Bell className="w-5 h-5 text-[#1B5E20]" />
               {unreadCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 w-4 h-4 bg-[#B3261E] text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+                <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 bg-[#B3261E] text-white text-[10px] font-bold rounded-full flex items-center justify-center ring-2 ring-white tabular-nums">
                   {unreadCount}
                 </span>
               )}

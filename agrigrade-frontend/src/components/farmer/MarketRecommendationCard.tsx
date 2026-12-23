@@ -67,35 +67,35 @@ export const MarketRecommendationCard: React.FC<MarketRecommendationCardProps> =
 
   return (
     <div
-      className={`bg-white border rounded-3xl p-5 shadow-xs transition-all relative overflow-hidden space-y-3 ${
-        isTopChoice ? 'border-[#2E7D32] ring-2 ring-[#C5E6CC]' : 'border-[#C5E6CC] hover:border-[#2E7D32]'
+      className={`ag-card ag-card-hover rounded-3xl p-5 sm:p-6 relative overflow-hidden space-y-3.5 ${
+        isTopChoice ? 'border-[#2E7D32] ring-2 ring-[#CBEAD1]' : ''
       }`}
     >
       {isTopChoice && (
-        <div className="absolute top-0 right-0 bg-[#2E7D32] text-white text-[10px] font-extrabold px-3 py-1 rounded-bl-xl uppercase tracking-wider flex items-center gap-1">
+        <div className="absolute top-0 right-0 bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white text-[10px] font-extrabold px-3.5 py-1 rounded-bl-2xl uppercase tracking-wider flex items-center gap-1 shadow-xs">
           <Award className="w-3 h-3" /> #1 Best Net Realization
         </div>
       )}
 
       <div className="flex items-start gap-3">
-        <div className="w-10 h-10 bg-[#EEF8F0] text-[#1B5E20] border border-[#C5E6CC] rounded-2xl flex items-center justify-center font-bold shrink-0 mt-0.5">
+        <div className="w-10 h-10 bg-gradient-to-br from-[#EEF8F0] to-[#D8EEDB] text-[#1B5E20] border border-[#CBEAD1] rounded-2xl flex items-center justify-center font-extrabold shrink-0 mt-0.5 tabular-nums">
           #{rec.rankOrder}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2 mb-0.5">
-            <h4 className="font-extrabold text-base text-[#17201A]">{rec.marketName}</h4>
-            <span className="px-2 py-0.5 bg-[#FCFBF5] border border-[#C5E6CC] text-[#526158] text-[10px] font-bold rounded-lg">
+            <h4 className="font-extrabold text-base text-[#142018]">{rec.marketName}</h4>
+            <span className="px-2.5 py-0.5 bg-[#F8FAF7] border border-[#D4E7D8] text-[#526158] text-[10px] font-bold rounded-full">
               {rec.cropName} • {rec.varietyName} • {rec.qualityGrade.replace(/_/g, ' ')}
             </span>
           </div>
-          <p className="text-xs text-[#526158] flex items-center gap-1">
+          <p className="text-xs text-[#526158] flex items-center gap-1 tabular-nums">
             <MapPin className="w-3.5 h-3.5 text-[#2E7D32]" /> {rec.district} • {rec.distanceKm} km away ({rec.estimatedTravelMinutes} mins travel)
           </p>
         </div>
       </div>
 
       {/* Pricing & Net Realization Breakdown */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-[#FCFBF5] border border-[#C5E6CC] p-3.5 rounded-2xl text-xs">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#F8FAF7] border border-[#E3EFE6] p-4 rounded-2xl text-xs">
         <div>
           <span className="text-[#526158] block text-[11px] font-semibold">Mandi Rate / KG</span>
           <span className="font-extrabold text-[#17201A] text-sm">{formatCurrency(rec.currentMarketPricePerKg)}</span>

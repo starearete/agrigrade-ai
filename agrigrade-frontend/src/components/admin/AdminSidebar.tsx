@@ -30,18 +30,18 @@ export const AdminSidebar: React.FC = () => {
   ];
 
   return (
-    <aside className="w-64 bg-white border-r border-[#C5E6CC] text-[#17201A] flex flex-col h-full shrink-0 shadow-xs">
-      <div className="p-4 border-b border-[#C5E6CC] flex items-center gap-3">
-        <div className="w-9 h-9 bg-[#2E7D32] rounded-xl flex items-center justify-center text-white shadow-xs">
+    <aside className="hidden md:flex w-64 bg-white/90 border-r border-emerald-950/8 text-[#142018] flex-col h-full shrink-0">
+      <div className="p-4 border-b border-emerald-950/8 flex items-center gap-3">
+        <div className="w-9 h-9 bg-gradient-to-br from-[#2E7D32] to-[#1B5E20] rounded-xl flex items-center justify-center text-white shadow-sm">
           <Sprout className="w-5 h-5" />
         </div>
         <div>
-          <h1 className="font-extrabold text-sm text-[#17201A] tracking-wide">AgriGrade.AI</h1>
+          <h1 className="font-extrabold text-sm text-[#142018] tracking-tight">AgriGrade.AI</h1>
           <p className="text-[10px] text-[#2E7D32] font-bold uppercase tracking-wider">{t('admin.commandCenter', 'Admin Command Center')}</p>
         </div>
       </div>
 
-      <nav className="flex-1 overflow-y-auto p-4 space-y-1 text-xs font-semibold">
+      <nav className="flex-1 overflow-y-auto p-4 space-y-1.5 text-[13px] font-semibold">
         {navItems.map((item) => (
           <NavLink
             key={item.to}
@@ -49,8 +49,8 @@ export const AdminSidebar: React.FC = () => {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all ${
                 isActive
-                  ? 'bg-[#EEF8F0] text-[#1B5E20] border border-[#C5E6CC] font-bold shadow-xs'
-                  : 'text-[#17201A] hover:bg-[#F4FAF4] hover:text-[#2E7D32]'
+                  ? 'bg-gradient-to-r from-[#EEF8F0] to-[#E2F3E6] text-[#1B5E20] border border-[#C5E6CC] font-bold shadow-2xs'
+                  : 'text-[#526158] hover:bg-[#F4FAF4] hover:text-[#1B5E20]'
               }`
             }
           >
@@ -60,7 +60,7 @@ export const AdminSidebar: React.FC = () => {
         ))}
       </nav>
 
-      <div className="p-4 border-t border-[#C5E6CC]">
+      <div className="p-4 border-t border-emerald-950/8">
         <button
           onClick={handleLogout}
           className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-rose-600 hover:bg-rose-50 transition-all text-xs font-bold"

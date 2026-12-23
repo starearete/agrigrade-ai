@@ -259,22 +259,22 @@ export const QualityGradingGuidePage: React.FC = () => {
         </div>
 
         {/* Essential Rule Alert Banner */}
-        <div className="p-5 bg-emerald-50 border-2 border-[#2E7D32] rounded-3xl shadow-sm space-y-2">
-          <h3 className="font-extrabold text-base text-[#1B5E20] flex items-center gap-2">
+        <div className="ag-card p-6 bg-gradient-to-br from-emerald-50 to-white border-[#2E7D32]/50 rounded-3xl space-y-3">
+          <h3 className="font-extrabold text-base text-[#142018] flex items-center gap-2">
             <Info className="w-5 h-5 text-[#2E7D32]" /> Crucial Separation Rule: Official Mandi Reference vs AI Estimated Price
           </h3>
-          <div className="grid sm:grid-cols-2 gap-4 text-xs text-[#17201A] pt-1">
-            <div className="bg-white p-3.5 border border-[#C5E6CC] rounded-2xl space-y-1">
-              <span className="font-extrabold text-[#1B5E20] block uppercase text-[11px]">1. Official Mandi Reference Price</span>
-              <p className="text-[#526158]">
-                Real public market rates sourced directly from <strong className="text-gray-900">data.gov.in</strong> (Government of India Open Data).
+          <div className="grid sm:grid-cols-2 gap-4 text-xs text-[#142018] pt-1">
+            <div className="bg-white p-4 border border-[#E3EFE6] rounded-2xl space-y-1.5 shadow-2xs">
+              <span className="font-extrabold text-[#1B5E20] block uppercase text-[11px] tracking-wider">1. Official Mandi Reference Price</span>
+              <p className="text-[#526158] leading-relaxed">
+                Real public market rates sourced directly from <strong className="text-[#142018]">data.gov.in</strong> (Government of India Open Data).
                 It represents regional APMC auction rates and is <strong>NEVER altered or zeroed</strong> because of individual harvest quality.
               </p>
             </div>
 
-            <div className="bg-white p-3.5 border border-[#C5E6CC] rounded-2xl space-y-1">
-              <span className="font-extrabold text-[#2E7D32] block uppercase text-[11px]">2. AI Estimated Selling Price</span>
-              <p className="text-[#526158]">
+            <div className="bg-white p-4 border border-[#E3EFE6] rounded-2xl space-y-1.5 shadow-2xs">
+              <span className="font-extrabold text-[#2E7D32] block uppercase text-[11px] tracking-wider">2. AI Estimated Selling Price</span>
+              <p className="text-[#526158] leading-relaxed">
                 Quality-adjusted realization range calculated specifically for your analyzed harvest batch.
                 For <strong className="text-red-700">REJECT</strong> produce (severe rot/fungus), the AI Selling Price is strictly <strong className="text-red-700">₹0.00 – ₹0.00 / kg</strong>.
               </p>
@@ -285,11 +285,11 @@ export const QualityGradingGuidePage: React.FC = () => {
 
       {/* 10-Step AI Pipeline Section */}
       <div className="max-w-6xl mx-auto space-y-4">
-        <h2 className="text-xl font-extrabold text-[#1B5E20] flex items-center gap-2">
+        <h2 className="text-xl font-extrabold text-[#142018] tracking-tight flex items-center gap-2">
           <Sparkles className="w-5 h-5 text-[#2E7D32]" /> The 10-Step AI Grading Pipeline
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-xs">
           {[
             { step: '1', title: 'Image Capture', desc: 'Farmer uploads clear harvest evidence photos.' },
             { step: '2', title: 'Image Validation', desc: 'SHA-256 hash & minimum 50x50 resolution check.' },
@@ -302,11 +302,11 @@ export const QualityGradingGuidePage: React.FC = () => {
             { step: '9', title: 'Shelf-Life Estimate', desc: 'Predicts ambient & cold storage duration.' },
             { step: '10', title: 'Mandi Arbitrage', desc: 'Fetches data.gov.in rates & calculates AI price.' },
           ].map((s) => (
-            <div key={s.step} className="p-4 bg-white border border-[#C5E6CC] rounded-2xl space-y-1.5 hover:shadow-md transition-all">
-              <span className="w-6 h-6 bg-[#2E7D32] text-white rounded-full flex items-center justify-center font-extrabold text-xs">
+            <div key={s.step} className="ag-card ag-card-hover p-4 rounded-2xl space-y-2">
+              <span className="w-7 h-7 bg-gradient-to-br from-[#2E7D32] to-[#1B5E20] text-white rounded-full flex items-center justify-center font-extrabold text-xs shadow-2xs tabular-nums">
                 {s.step}
               </span>
-              <h4 className="font-extrabold text-sm text-[#17201A]">{s.title}</h4>
+              <h4 className="font-extrabold text-sm text-[#142018]">{s.title}</h4>
               <p className="text-[11px] text-[#526158] leading-relaxed">{s.desc}</p>
             </div>
           ))}
@@ -317,22 +317,22 @@ export const QualityGradingGuidePage: React.FC = () => {
       <div className="max-w-6xl mx-auto space-y-6 pt-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-extrabold text-[#1B5E20] flex items-center gap-2">
+            <h2 className="text-xl font-extrabold text-[#142018] tracking-tight flex items-center gap-2">
               <Award className="w-5 h-5 text-[#2E7D32]" /> Crop-Specific Commercial Grading Criteria
             </h2>
-            <p className="text-xs text-[#526158]">
+            <p className="text-xs text-[#526158] mt-0.5">
               Select a crop to explore Grade A, Grade B, Grade C, and REJECT parameters.
             </p>
           </div>
 
           <div className="relative">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-[#526158] absolute left-3.5 top-2.5" />
             <input
               type="text"
               placeholder="Search crop (e.g. Tomato)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 pr-4 py-2 bg-white border border-[#C5E6CC] rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#2E7D32] w-full sm:w-64"
+              className="pl-9 pr-4 py-2 bg-white border border-[#D4E7D8] rounded-xl text-xs font-medium text-[#142018] focus:outline-none focus:border-[#2E7D32] focus:ring-4 focus:ring-[#2E7D32]/15 w-full sm:w-64 transition-all"
             />
           </div>
         </div>
@@ -345,8 +345,8 @@ export const QualityGradingGuidePage: React.FC = () => {
               onClick={() => setSelectedCrop(c.name)}
               className={`px-4 py-2 rounded-2xl font-bold text-xs shrink-0 flex items-center gap-2 transition-all ${
                 activeCrop.name.toLowerCase() === c.name.toLowerCase()
-                  ? 'bg-[#1B5E20] text-white shadow-md'
-                  : 'bg-white border border-[#C5E6CC] text-[#526158] hover:bg-[#EEF8F0] hover:text-[#1B5E20]'
+                  ? 'bg-gradient-to-r from-[#2E7D32] to-[#1B5E20] text-white shadow-sm'
+                  : 'bg-white border border-[#D4E7D8] text-[#526158] hover:bg-[#EEF8F0] hover:text-[#1B5E20]'
               }`}
             >
               <span className="text-lg">{c.emoji}</span>
@@ -356,18 +356,18 @@ export const QualityGradingGuidePage: React.FC = () => {
         </div>
 
         {/* Active Crop Detail Card */}
-        <div className="bg-white border-2 border-[#2E7D32] rounded-3xl p-6 sm:p-8 shadow-md space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#C5E6CC] pb-4 gap-2">
+        <div className="ag-card border-[#2E7D32]/40 rounded-3xl p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#E3EFE6] pb-4 gap-2">
             <div className="flex items-center gap-3">
               <span className="text-4xl">{activeCrop.emoji}</span>
               <div>
-                <h3 className="text-2xl font-black text-[#1B5E20]">{activeCrop.name} Commercial Standard</h3>
-                <p className="text-xs text-[#526158]">
-                  Category: <span className="font-semibold text-gray-900">{activeCrop.category}</span> • Expected Ambient Shelf Life: <span className="font-semibold text-[#2E7D32]">{activeCrop.shelfLife}</span>
+                <h3 className="text-2xl font-black text-[#142018] tracking-tight">{activeCrop.name} Commercial Standard</h3>
+                <p className="text-xs text-[#526158] mt-0.5">
+                  Category: <span className="font-semibold text-[#142018]">{activeCrop.category}</span> • Expected Ambient Shelf Life: <span className="font-semibold text-[#2E7D32]">{activeCrop.shelfLife}</span>
                 </p>
               </div>
             </div>
-            <span className="px-3.5 py-1 bg-[#EEF8F0] text-[#1B5E20] border border-[#C5E6CC] text-xs font-black rounded-full self-start sm:self-auto">
+            <span className="px-3.5 py-1 bg-[#EEF8F0] text-[#1B5E20] border border-[#CBEAD1] text-xs font-bold rounded-full self-start sm:self-auto">
               AgriGrade V4 Specification
             </span>
           </div>
