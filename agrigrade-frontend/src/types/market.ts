@@ -17,6 +17,7 @@ export interface MarketRate {
   id: number;
   marketId: number;
   marketName: string;
+  district?: string;
   cropName: string;
   varietyId: number;
   varietyName: string;
