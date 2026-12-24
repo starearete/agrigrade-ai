@@ -3,9 +3,10 @@ import { useAuth } from '../../context/AuthContext';
 import { useNotification } from '../../context/NotificationContext';
 import { useTranslation } from '../../context/LanguageContext';
 import { Link, useNavigate } from 'react-router-dom';
-import { Sprout, Lock, User as UserIcon, ArrowRight } from 'lucide-react';
+import { Sprout, User as UserIcon, ArrowRight } from 'lucide-react';
 import { RoleType } from '../../types/auth';
 import { LanguageSelector } from '../../components/common/LanguageSelector';
+import { PasswordInput } from '../../components/common/PasswordInput';
 
 export const LoginPage: React.FC = () => {
   const { login, googleLogin } = useAuth();
@@ -131,17 +132,13 @@ export const LoginPage: React.FC = () => {
                 Forgot password?
               </Link>
             </div>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-[#526158] absolute left-3.5 top-3" />
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your password"
-                className="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FAF7] focus:bg-white border border-[#C5E6CC] rounded-xl focus:ring-4 focus:ring-[#2E7D32]/15 focus:border-[#2E7D32] focus:outline-none font-medium text-[#142018] transition-all"
-              />
-            </div>
+            <PasswordInput
+              required
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter your password"
+            />
           </div>
 
           <button

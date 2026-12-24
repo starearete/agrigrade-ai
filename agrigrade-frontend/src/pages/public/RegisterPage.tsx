@@ -3,8 +3,9 @@ import { useAuth } from '../../context/AuthContext';
 import { useNotification } from '../../context/NotificationContext';
 import { useTranslation } from '../../context/LanguageContext';
 import { Link, useNavigate } from 'react-router-dom';
-import { Sprout, User, Mail, Phone, Lock, Building, ArrowRight } from 'lucide-react';
+import { Sprout, User, Mail, Phone, Building, ArrowRight } from 'lucide-react';
 import { LanguageSelector } from '../../components/common/LanguageSelector';
+import { PasswordInput } from '../../components/common/PasswordInput';
 
 export const RegisterPage: React.FC = () => {
   const { register, googleLogin } = useAuth();
@@ -148,32 +149,24 @@ export const RegisterPage: React.FC = () => {
 
           <div>
             <label className="block font-bold text-[#142018] mb-1">{t('auth.password')} *</label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-[#526158] absolute left-3.5 top-3" />
-              <input
-                type="password"
-                required
-                placeholder={t('auth.passwordPlaceholder')}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FAF7] focus:bg-white border border-[#C5E6CC] rounded-xl focus:ring-4 focus:ring-[#2E7D32]/15 focus:border-[#2E7D32] focus:outline-none font-medium text-[#142018] transition-all"
-              />
-            </div>
+            <PasswordInput
+              required
+              autoComplete="new-password"
+              placeholder={t('auth.passwordPlaceholder')}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
           </div>
 
           <div>
             <label className="block font-bold text-[#142018] mb-1">{t('auth.confirmPassword')} *</label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-[#526158] absolute left-3.5 top-3" />
-              <input
-                type="password"
-                required
-                placeholder={t('auth.confirmPasswordPlaceholder')}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                className="w-full pl-10 pr-3.5 py-2.5 bg-[#F8FAF7] focus:bg-white border border-[#C5E6CC] rounded-xl focus:ring-4 focus:ring-[#2E7D32]/15 focus:border-[#2E7D32] focus:outline-none font-medium text-[#142018] transition-all"
-              />
-            </div>
+            <PasswordInput
+              required
+              autoComplete="new-password"
+              placeholder={t('auth.confirmPasswordPlaceholder')}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+            />
           </div>
 
           <button

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNotification } from '../../context/NotificationContext';
 import { Link, useNavigate } from 'react-router-dom';
 import { Sprout, Mail, KeyRound, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { PasswordInput } from '../../components/common/PasswordInput';
 
 export const ForgotPasswordPage: React.FC = () => {
   const { showToast } = useNotification();
@@ -86,13 +87,12 @@ export const ForgotPasswordPage: React.FC = () => {
 
             <div>
               <label className="block font-bold text-[#17201A] mb-1">New Password</label>
-              <input
-                type="password"
+              <PasswordInput
                 required
+                autoComplete="new-password"
                 placeholder="Enter new password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full p-2.5 bg-white border border-[#C5E6CC] rounded-xl focus:ring-2 focus:ring-[#2E7D32]"
               />
             </div>
 
