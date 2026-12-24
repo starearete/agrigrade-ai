@@ -2,7 +2,7 @@ import { mockRepository } from './mockRepository';
 import { AiAnalysis, AiCertificate, QualityGrade, InspectionRecord, DiseaseDetectionResult } from '../types/ai';
 import { MediaAsset } from '../types/batch';
 import { batchService } from './batchService';
-import { apiClient, getAiEngineBaseUrl } from './apiClient';
+import { apiClient, getAiEngineBaseUrl, getBackendOrigin, isLocalBrowserHost } from './apiClient';
 
 const delay = (ms: number = 400) => new Promise((res) => setTimeout(res, ms));
 
@@ -68,9 +68,8 @@ async function getImageBlobFromMediaAsset(photo?: MediaAsset): Promise<Blob | nu
 
   const candidateBases = [
     '',
-    (import.meta.env.VITE_API_URL as string)?.replace(/\/api\/v1\/?$/, '') || 'https://agrigrade-backend-0g8z.onrender.com',
-    'http://localhost:8085',
-    'http://127.0.0.1:8085',
+    getBackendOrigin() || 'https://agrigrade-backend-0g8z.onrender.com',
+    ...(isLocalBrowserHost() ? ['http://localhost:8085', 'http://127.0.0.1:8085'] : []),
   ];
 
   for (const base of candidateBases) {

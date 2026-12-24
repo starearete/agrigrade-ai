@@ -1,11 +1,11 @@
 import { mockRepository } from './mockRepository';
 import { ProductBatch, CreateBatchRequest, BatchStatus, MediaAsset } from '../types/batch';
-import { apiClient } from './apiClient';
+import { apiClient, getApiBaseUrl, getBackendOrigin } from './apiClient';
 
 import { getCropFallbackImage, resolveImageUrl as cropResolveImageUrl, calculateDynamicShelfLife } from '../utils/cropImages';
 
-const BASE_API_URL = (import.meta.env.VITE_API_URL as string) || 'https://agrigrade-backend-0g8z.onrender.com/api/v1';
-const BACKEND_BASE = BASE_API_URL.replace(/\/api\/v1\/?$/, '');
+const BASE_API_URL = getApiBaseUrl();
+const BACKEND_BASE = getBackendOrigin();
 
 export function resolveImageUrl(url?: string | null, cropName?: string): string {
   return cropResolveImageUrl(url, cropName);

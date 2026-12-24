@@ -1,4 +1,35 @@
-const BASE_URL = import.meta.env.VITE_API_URL || 'https://agrigrade-backend-0g8z.onrender.com/api/v1';
+export function isLocalBrowserHost(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  );
+}
+
+/**
+ * Resolves the backend API base URL. Uses same-origin '/api/v1' on hosted origins
+ * when no external VITE_API_URL is configured (or if VITE_API_URL accidentally points to localhost),
+ * avoiding cross-origin preflight CORS errors against sleeping/rate-limited backend edges.
+ */
+export function getApiBaseUrl(): string {
+  const configured = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
+  const isLocal = isLocalBrowserHost();
+  if (configured) {
+    const pointsToLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(configured);
+    if (isLocal || !pointsToLocal) {
+      return configured.replace(/\/+$/, '');
+    }
+  }
+  if (!isLocal) {
+    return '/api/v1';
+  }
+  return 'https://agrigrade-backend-0g8z.onrender.com/api/v1';
+}
+
+export function getBackendOrigin(): string {
+  return getApiBaseUrl().replace(/\/api\/v1\/?$/, '');
+}
+
+const BASE_URL = getApiBaseUrl();
 
 /**
  * Resolves the Python AI engine origin from VITE_AI_ENGINE_URL, or falls back to
@@ -9,7 +40,7 @@ export function getAiEngineBaseUrl(): string | null {
   if (configured) {
     return configured.replace(/\/api\/v1(\/ai\/analyze)?\/?$/i, '').replace(/\/+$/, '');
   }
-  if (typeof window !== 'undefined' && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+  if (isLocalBrowserHost()) {
     return 'http://127.0.0.1:5000';
   }
   return null;

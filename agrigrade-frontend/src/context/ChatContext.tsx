@@ -259,6 +259,8 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     let ws: WebSocket | null = null;
     let isCancelled = false;
+    let retryAttempt = 0;
+    let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
 
     const connectWebSocket = () => {
       try {
@@ -267,7 +269,7 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (!wsUrl) {
           if (apiBase.startsWith('https://')) {
             wsUrl = apiBase.replace(/^https:\/\//, 'wss://').replace(/\/api\/v1\/?$/, '') + '/ws';
-          } else if (apiBase.startsWith('http://')) {
+          } else if (apiBase.startsWith('http://') && (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
             wsUrl = apiBase.replace(/^http:\/\//, 'ws://').replace(/\/api\/v1\/?$/, '') + '/ws';
           } else {
             wsUrl = 'wss://agrigrade-backend-0g8z.onrender.com/ws';
@@ -277,6 +279,7 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
         ws.onopen = () => {
           if (isCancelled) return;
+          retryAttempt = 0;
           setIsConnected(true);
 
           const connectFrame =
@@ -311,9 +314,12 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
         ws.onclose = () => {
           if (isCancelled) return;
           setIsConnected(false);
-          setTimeout(() => {
+          if (retryAttempt >= 5) return;
+          const backoffMs = Math.min(60000, 5000 * Math.pow(2, retryAttempt));
+          retryAttempt += 1;
+          reconnectTimer = setTimeout(() => {
             if (!isCancelled) connectWebSocket();
-          }, 4000);
+          }, backoffMs);
         };
 
         ws.onerror = () => {
@@ -332,6 +338,7 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     return () => {
       isCancelled = true;
+      if (reconnectTimer) clearTimeout(reconnectTimer);
       if (ws) {
         try { ws.close(); } catch (ignored) {}
       }

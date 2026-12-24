@@ -27,8 +27,9 @@ const CROP_PHOTOS: Record<string, string> = {
   carrot: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=800&q=80',
 };
 
-const BASE_API_URL = (import.meta.env.VITE_API_URL as string) || 'https://agrigrade-backend-0g8z.onrender.com/api/v1';
-const BACKEND_BASE = BASE_API_URL.replace(/\/api\/v1\/?$/, '');
+import { getBackendOrigin } from '../services/apiClient';
+
+const BACKEND_BASE = getBackendOrigin();
 
 export function getInlineNeutralSvg(label: string = 'AGRICULTURAL PRODUCE'): string {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EEF8F0"/><stop offset="100%" stop-color="#E8F5E9"/></linearGradient></defs><rect width="600" height="400" fill="url(#g)"/><rect x="10" y="10" width="580" height="380" rx="16" fill="none" stroke="#C5E6CC" stroke-width="2" stroke-dasharray="6 4"/><circle cx="300" cy="160" r="44" fill="#2E7D32" opacity="0.12"/><path d="M300 132 C284 132 272 144 272 160 C272 180 300 204 300 204 C300 204 328 180 328 160 C328 144 316 132 300 132 Z" fill="#2E7D32"/><circle cx="300" cy="158" r="8" fill="#FFFFFF"/><text x="300" y="245" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="18" fill="#1B5E20" text-anchor="middle" letter-spacing="1">${label.toUpperCase()}</text><text x="300" y="275" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="13" fill="#2E7D32" text-anchor="middle">AGRIGRADE AI QUALITY INSPECTED</text></svg>`;
