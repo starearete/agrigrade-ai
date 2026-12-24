@@ -3,13 +3,32 @@ FastAPI Server for AgriGrade AI Python Inference Engine.
 Exposes REST endpoints for image analysis, crop identification, CNN/YOLO inference, quality grading, shelf life, and market price prediction.
 """
 
+import os
 import sys
+from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
+
+def _load_env_file(env_path: Path) -> None:
+    """Load key=value pairs from ai-service/.env into os.environ if not already set."""
+    if not env_path.exists():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip().strip('"').strip("'")
+        if key and val and key not in os.environ:
+            os.environ[key] = val
+
+
+_load_env_file(Path(__file__).resolve().parent.parent.parent / ".env")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from api.analyze_pipeline import analyze_crop_image
@@ -19,9 +38,22 @@ from api.admin_health_routes import router as admin_health_router
 from market.market_refresh_scheduler import MarketRefreshScheduler
 from market.market_cache import MarketCache
 
+scheduler = MarketRefreshScheduler()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    scheduler.start()
+    try:
+        yield
+    finally:
+        scheduler.stop()
+
+
 app = FastAPI(
     title="AgriGrade AI — Vision & Quality Analysis API",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -34,16 +66,6 @@ app.add_middleware(
 
 app.include_router(market_router)
 app.include_router(admin_health_router)
-
-scheduler = MarketRefreshScheduler()
-
-@app.on_event("startup")
-def on_startup():
-    scheduler.start()
-
-@app.on_event("shutdown")
-def on_shutdown():
-    scheduler.stop()
 
 @app.get("/health")
 @app.get("/api/v1/health")
@@ -103,4 +125,5 @@ async def analyze_image(
     return result
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=5000)
+    port = int(os.environ.get("PORT") or os.environ.get("FASTAPI_PORT") or 5000)
+    uvicorn.run(app, host="0.0.0.0", port=port)

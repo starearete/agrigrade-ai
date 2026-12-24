@@ -19,7 +19,7 @@ try:
 except Exception as e:
     KERAS_AVAILABLE = False
 
-MODEL_PATH = Path(r"C:\Users\naksh\.gemini\antigravity\scratch\agrigrade-frontend\crop-quality-ai\crop-quality-ai\models\crop_grade_model.keras")
+MODEL_PATH = Path(__file__).resolve().parent.parent.parent / "models" / "multi_crop" / "crop_grade_model.keras"
 
 CLASS_NAMES = [
     "banana_grade_a", "banana_grade_b", "banana_grade_c",

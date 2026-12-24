@@ -23,7 +23,8 @@ cloudflared.exe
 
 # AI datasets and trained models
 ai-service/dataset/
-ai-service/models/
+ai-service/models/*
+!ai-service/models/banana_maturity/
 
 # Runtime uploaded files
 **/uploads/

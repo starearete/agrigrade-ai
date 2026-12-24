@@ -90,7 +90,7 @@ class ModelRegistry:
         self._verify_registered_models()
 
     def _verify_registered_models(self):
-        trained_multi_crop_path = Path(r"C:\Users\naksh\.gemini\antigravity\scratch\agrigrade-frontend\crop-quality-ai\crop-quality-ai\models\crop_grade_model.keras")
+        trained_multi_crop_path = self.models_dir / "multi_crop" / "crop_grade_model.keras"
         has_multi_crop = trained_multi_crop_path.exists()
 
         self.registry = {
@@ -106,18 +106,19 @@ class ModelRegistry:
             }
         }
 
-        # Add multi-crop trained models from crop-quality-ai
-        for crop in ["mango", "tomato", "onion", "okra", "carrot"]:
-            self.registry[crop] = {
-                "quality": {
-                    "architecture": "MobileNetV2 (Keras)",
-                    "task": "quality_grade_classification",
-                    "classes": [f"{crop}_grade_a", f"{crop}_grade_b", f"{crop}_grade_c"],
-                    "model_path": trained_multi_crop_path,
-                    "input_size": (224, 224),
-                    "experimental": True
+        # Add multi-crop trained models only when portable model artifact is present
+        if has_multi_crop:
+            for crop in ["mango", "tomato", "onion", "okra", "carrot"]:
+                self.registry[crop] = {
+                    "quality": {
+                        "architecture": "MobileNetV2 (Keras)",
+                        "task": "quality_grade_classification",
+                        "classes": [f"{crop}_grade_a", f"{crop}_grade_b", f"{crop}_grade_c"],
+                        "model_path": trained_multi_crop_path,
+                        "input_size": (224, 224),
+                        "experimental": True
+                    }
                 }
-            }
 
     def resolve_crop(self, crop_input):
         if not crop_input:

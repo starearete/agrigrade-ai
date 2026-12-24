@@ -126,9 +126,11 @@ def run_gemini_vision_analysis(image_input, yolo_result=None, cnn_result=None, c
 
     if api_key:
         try:
-            import google.generativeai as genai
-            genai.configure(api_key=api_key)
-            model = genai.GenerativeModel("gemini-1.5-flash")
+            import base64
+            import requests
+
+            gemini_model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+            b64_image = base64.b64encode(img_bytes).decode("utf-8")
 
             prompt = f"""
 You are an expert agricultural computer-vision analysis assistant for AgriGrade AI.
@@ -211,12 +213,40 @@ REQUIRED JSON OUTPUT FORMAT:
 }}
 """
 
-            response = model.generate_content([
-                prompt,
-                {"mime_type": "image/jpeg", "data": img_bytes}
-            ])
+            endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{gemini_model}:generateContent"
+            headers = {
+                "Content-Type": "application/json",
+                "x-goog-api-key": api_key,
+            }
+            payload = {
+                "contents": [
+                    {
+                        "parts": [
+                            {"text": prompt},
+                            {
+                                "inline_data": {
+                                    "mime_type": "image/jpeg",
+                                    "data": b64_image,
+                                }
+                            },
+                        ]
+                    }
+                ],
+                "generationConfig": {
+                    "temperature": 0.1,
+                    "responseMimeType": "application/json",
+                },
+            }
 
-            text_output = response.text.strip()
+            response = requests.post(endpoint, headers=headers, json=payload, timeout=30)
+            response.raise_for_status()
+            resp_json = response.json()
+            candidates = resp_json.get("candidates") or []
+            if not candidates:
+                raise ValueError(f"No candidates returned from Gemini API: {resp_json}")
+            parts = candidates[0].get("content", {}).get("parts") or []
+            text_output = "".join(part.get("text", "") for part in parts).strip()
+
             if text_output.startswith("```json"):
                 text_output = text_output[7:]
             if text_output.endswith("```"):
@@ -224,6 +254,8 @@ REQUIRED JSON OUTPUT FORMAT:
 
             parsed = json.loads(text_output.strip())
             parsed["status"] = "REVIEW_REQUIRED" if parsed.get("review_required") else "SUCCESS"
+            parsed["vision_mode"] = "GEMINI_MULTIMODAL"
+            parsed["gemini_model"] = gemini_model
             return parsed
 
         except Exception as e:

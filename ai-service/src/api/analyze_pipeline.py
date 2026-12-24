@@ -201,20 +201,22 @@ def analyze_crop_image(image_input, crop_hint=None, location=None, storage_condi
         is_experimental = False
     elif canonical_crop in ["tomato", "mango", "onion", "okra", "carrot"]:
         multi_pred = predict_crop_quality(canonical_crop, img_bytes)
-        cnn_status_str = multi_pred.get("status", "AVAILABLE")
+        cnn_status_str = multi_pred.get("status", "UNAVAILABLE")
+        is_available = cnn_status_str == "AVAILABLE"
+        cnn_pred_val = multi_pred.get("prediction") if is_available else None
+        cnn_conf_val = multi_pred.get("confidence", 0.0) if is_available else 0.0
+        cnn_probs = multi_pred.get("probabilities", multi_pred.get("class_probabilities", {})) if is_available else {}
+        is_experimental = is_available
         trained_model_info = {
             "status": cnn_status_str,
             "name": "crop_grade_model.keras",
             "model_name": "crop_grade_model.keras (MobileNetV2)",
-            "prediction": multi_pred.get("prediction", "Grade A"),
-            "confidence": multi_pred.get("confidence", 0.95),
-            "experimental": True
+            "prediction": cnn_pred_val,
+            "confidence": cnn_conf_val,
+            "experimental": is_experimental,
+            "reason": multi_pred.get("reason")
         }
         cnn_task = "quality_grade"
-        cnn_pred_val = multi_pred.get("prediction", "Grade A")
-        cnn_conf_val = multi_pred.get("confidence", 0.95)
-        cnn_probs = multi_pred.get("probabilities", multi_pred.get("class_probabilities", {}))
-        is_experimental = True
         cnn_result = {
             "model_status": cnn_status_str,
             "model": "crop_grade_model.keras",
@@ -223,7 +225,7 @@ def analyze_crop_image(image_input, crop_hint=None, location=None, storage_condi
             "prediction": cnn_pred_val,
             "confidence": cnn_conf_val,
             "probabilities": cnn_probs,
-            "experimental": True
+            "experimental": is_experimental
         }
     else:
         trained_model_info = {
